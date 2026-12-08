@@ -178,6 +178,47 @@ export const createPL = (v3d = window.v3d) => {
             }
         }
 
+        function ensureMeshTangents(objName) {
+            const obj = getObj(objName);
+            if (!obj) return;
+            const meshes = typeof obj.resolveMultiMaterial === 'function'
+                ? obj.resolveMultiMaterial()
+                : [obj];
+            for (const mesh of meshes) {
+                const geom = mesh && mesh.geometry;
+                if (!geom || !geom.attributes || !geom.attributes.position) continue;
+                if (!geom.attributes.tangent && geom.index && geom.attributes.uv && typeof geom.computeTangents === 'function') {
+                    geom.computeTangents();
+                }
+                const tanAttr = geom.attributes.tangent;
+                const normAttr = geom.attributes.normal;
+                if (tanAttr && normAttr) {
+                    let fixed = false;
+                    for (let i = 0; i < tanAttr.count; i++) {
+                        const tx = tanAttr.getX(i);
+                        const ty = tanAttr.getY(i);
+                        const tz = tanAttr.getZ(i);
+                        if (!Number.isFinite(tx) || !Number.isFinite(ty) || !Number.isFinite(tz) || (tx * tx + ty * ty + tz * tz) < 1e-6) {
+                            const nx = normAttr.getX(i) || 0;
+                            const ny = normAttr.getY(i) || 1;
+                            const nz = normAttr.getZ(i) || 0;
+                            // Build an orthonormal tangent perpendicular to the vertex normal
+                            let ax = Math.abs(nx) < 0.9 ? 1 : 0;
+                            let ay = Math.abs(nx) < 0.9 ? 0 : 1;
+                            let az = 0;
+                            let cx = ny * az - nz * ay;
+                            let cy = nz * ax - nx * az;
+                            let cz = nx * ay - ny * ax;
+                            const len = Math.hypot(cx, cy, cz) || 1;
+                            tanAttr.setXYZW(i, cx / len, cy / len, cz / len, 1);
+                            fixed = true;
+                        }
+                    }
+                    if (fixed) tanAttr.needsUpdate = true;
+                }
+            }
+        }
+
         function applyShelfMaterial(shelfMatName) {
             const matName = shelfMatName || _pGlob.curShelfMat;
             _pGlob.curShelfMat = matName;
@@ -192,6 +233,7 @@ export const createPL = (v3d = window.v3d) => {
                 'Bay3_Drawers',
             ];
             for (const objName of woodenTargets) {
+                ensureMeshTangents(objName);
                 assignMat(objName, matName, 1);
             }
         }
