@@ -2439,6 +2439,39 @@ function registerReusableConfiguratorUIAction() {
             }).apply(null, arguments);
 }
 
+function ensureMeshTangents(mesh) {
+    const geom = mesh && mesh.geometry;
+    if (!geom || !geom.attributes || !geom.attributes.position) return;
+    if (!geom.attributes.tangent && geom.index && geom.attributes.uv && typeof geom.computeTangents === 'function') {
+        geom.computeTangents();
+    }
+    const tanAttr = geom.attributes.tangent;
+    const normAttr = geom.attributes.normal;
+    if (tanAttr && normAttr) {
+        let fixed = false;
+        for (let i = 0; i < tanAttr.count; i++) {
+            const tx = tanAttr.getX(i);
+            const ty = tanAttr.getY(i);
+            const tz = tanAttr.getZ(i);
+            if (!Number.isFinite(tx) || !Number.isFinite(ty) || !Number.isFinite(tz) || (tx * tx + ty * ty + tz * tz) < 1e-6) {
+                const nx = normAttr.getX(i) || 0;
+                const ny = normAttr.getY(i) || 1;
+                const nz = normAttr.getZ(i) || 0;
+                const ax = Math.abs(nx) < 0.9 ? 1 : 0;
+                const ay = Math.abs(nx) < 0.9 ? 0 : 1;
+                const az = 0;
+                const cx = ny * az - nz * ay;
+                const cy = nz * ax - nx * az;
+                const cz = nx * ay - ny * ax;
+                const len = Math.hypot(cx, cy, cz) || 1;
+                tanAttr.setXYZW(i, cx / len, cy / len, cz / len, 1);
+                fixed = true;
+            }
+        }
+        if (fixed) tanAttr.needsUpdate = true;
+    }
+}
+
 // assignMaterial puzzle
 function assignMat(objSelector, matName, matIndex) {
     const objNames = PzLib.retrieveObjectNames(objSelector);
@@ -2474,6 +2507,7 @@ function assignMat(objSelector, matName, matIndex) {
             if (!oldMat)
                 continue; // pass silently
 
+            ensureMeshTangents(objM);
             objM.material = mat;
 
             if (!isMaterialInScene(oldMat)) {
@@ -3303,7 +3337,7 @@ Peru_1_seather_Standard_cushion = ['Sofa_2_flat', null, 'Sofa_2_flat.006'];
 
 All_Legs = ['sofa_two_legs', 'sofa_three_legs', 'sofa_corner_legs.001', 'sofa_corner_legs.002', 'Sofa_2_flat.032', 'Sofa.012', 'Sofa_2_flat.006'];
 
-All_Fabric_parts = ['sofa_two_arms_wide', 'sofa_two_module_1', 'sofa_two_module_2', 'sofa_two_pillows', 'sofa_two_frame', 'sofa_two_arms_wide', 'sofa_two_arms_standard', 'sofa_two_arms_low', 'sofa_three_module_1', 'sofa_three_module_2', 'sofa_three_module_3', 'sofa_three_pillows', 'sofa_three_frame', 'sofa_three_arms_wide', 'sofa_three_arms_low', 'sofa_three_arms_standard', 'sofa_corner_module_1.001', 'sofa_corner_module_2.001', 'sofa_corner_module_3.002', 'sofa_corner_module_3.003', 'sofa_corner_pillows.001', 'sofa_corner_frame.002', 'sofa_corner_frame.001', 'sofa_corner_arms_wide.001', 'sofa_corner_arms_low.001', Peru_1_seather_Standard_cushion, Peru_2_seather_Standard_cushion, Peru_3_seather_Standardcushion, All_Cushions, 'Peru_1_Seather_Square', 'Peru_2_seather_Square_cushion', 'Peru_3_seather_Squared_cushion', 'Sofa.014', 'Sofa.010', 'Sofa.001', 'Chesterfield 1 seather', 'Chesterfield 2 seather', 'Chesterfield_3_Short', 'mid century_1_Short', 'mid century_2_Short', 'mid century_3_Short', 'Lawson_1_Short', 'Lawson_2_Short', 'Lawson_3_Short', 'Daybed_1_Short', 'Daybed_2_Short', 'Daybed_3_Short', null, null, null, null, null];
+All_Fabric_parts = ['sofa_two_arms_wide', 'sofa_two_module_1', 'sofa_two_module_2', 'sofa_two_pillows', 'sofa_two_frame', 'sofa_two_arms_wide', 'sofa_two_arms_standard', 'sofa_two_arms_low', 'sofa_three_module_1', 'sofa_three_module_2', 'sofa_three_module_3', 'sofa_three_pillows', 'sofa_three_frame', 'sofa_three_arms_wide', 'sofa_three_arms_low', 'sofa_three_arms_standard', 'sofa_corner_module_1.001', 'sofa_corner_module_2.001', 'sofa_corner_module_3.002', 'sofa_corner_module_3.003', 'sofa_corner_pillows.001', 'sofa_corner_frame.002', 'sofa_corner_frame.001', 'sofa_corner_arms_wide.001', 'sofa_corner_arms_low.001', 'sofa_Corver_arms_standard.001', Peru_1_seather_Standard_cushion, Peru_2_seather_Standard_cushion, Peru_3_seather_Standardcushion, All_Cushions, 'Peru_1_Seather_Square', 'Peru_2_seather_Square_cushion', 'Peru_3_seather_Squared_cushion', 'Sofa.014', 'Sofa.010', 'Sofa.001', 'Chesterfield 1 seather', 'Chesterfield 2 seather', 'Chesterfield_3_Short', 'mid century_1_Short', 'mid century_2_Short', 'mid century_3_Short', 'Lawson_1_Short', 'Lawson_2_Short', 'Lawson_3_Short', 'Daybed_1_Short', 'Daybed_2_Short', 'Daybed_3_Short', null, null, null, null, null];
 
 
 registerReusableConfiguratorUIAction(
