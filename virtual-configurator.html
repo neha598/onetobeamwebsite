@@ -1874,20 +1874,6 @@
             </div>
 
             <div id="verge3dContainer" style="position: relative; background: #0d0d0d;">
-              <div
-                id="fileProtocolNotice"
-                hidden
-                style="
-                  padding: 14px 20px;
-                  background: rgba(198, 165, 92, 0.14);
-                  border-bottom: 1px solid rgba(198, 165, 92, 0.35);
-                  color: #f5f5f2;
-                  font-size: 13.5px;
-                  text-align: center;
-                "
-              >
-                <strong>Local File Mode Detected (<code>file://</code>):</strong> Verge3D 3D configurators require an HTTP server (such as VS Code Live Server or your live website) to load 3D assets.
-              </div>
               <iframe
                 id="verge3dFrame"
                 src="virtual%20configrator/sofa/sofa.html"
@@ -2162,11 +2148,6 @@
       const activeConfigCategory = document.getElementById("activeConfigCategory");
       const openTabConfigLink = document.getElementById("openTabConfigLink");
       const fullscreenConfigBtn = document.getElementById("fullscreenConfigBtn");
-      const fileProtocolNotice = document.getElementById("fileProtocolNotice");
-
-      if (window.location.protocol === "file:" && fileProtocolNotice) {
-        fileProtocolNotice.hidden = false;
-      }
 
       document.querySelectorAll(".product-tab[data-src]").forEach((tab) => {
         tab.addEventListener("click", () => {
