@@ -1,0 +1,1875 @@
+<ns0:block xmlns:ns0="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="|rz(8~}?PR,%Ya=GKZ]|" x="90" y="330">
+      <ns0:value name="ACTION">
+        <ns0:block type="text" id="vd(GF^E2F2~(L/RLZ7yQ">
+          <ns0:field name="TEXT" />
+        </ns0:block>
+      </ns0:value>
+      <ns0:statement name="DO">
+        <ns0:block type="controls_if" id="[apY^[ET7{XEdb]m7RP^">
+          <ns0:value name="IF0">
+            <ns0:block type="logic_compare" id="GS#K[%;P!H)BBz;S.9oa">
+              <ns0:field name="OP">EQ</ns0:field>
+              <ns0:value name="A">
+                <ns0:block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="7WxO:/5b|F~i7O}UTF_/">
+                  <ns0:value name="FIELD">
+                    <ns0:block type="text" id="0O{L7LMETg.es^i)7.w_">
+                      <ns0:field name="TEXT">category</ns0:field>
+                    </ns0:block>
+                  </ns0:value>
+                </ns0:block>
+              </ns0:value>
+              <ns0:value name="B">
+                <ns0:block type="text" id="$FVIr-ybnD_ZBq54(m5U">
+                  <ns0:field name="TEXT">shape</ns0:field>
+                </ns0:block>
+              </ns0:value>
+            </ns0:block>
+          </ns0:value>
+          <ns0:statement name="DO0">
+            <ns0:block type="controls_if" id="|m{B*E`7k|w?Ye%xT1$Z">
+              <ns0:value name="IF0">
+                <ns0:block type="logic_compare" id="cy|^$k~_:;O0_:+KuMF@">
+                  <ns0:field name="OP">EQ</ns0:field>
+                  <ns0:value name="A">
+                    <ns0:block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="(69B)LjruR`b-senZ[O)">
+                      <ns0:value name="FIELD">
+                        <ns0:block type="text" id="N#.6JQk=_|D]o^,*~:@3">
+                          <ns0:field name="TEXT">id</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                    </ns0:block>
+                  </ns0:value>
+                  <ns0:value name="B">
+                    <ns0:block type="text" id="S:y39QW1`;#,|Qy_o??K">
+                      <ns0:field name="TEXT">one_seater</ns0:field>
+                    </ns0:block>
+                  </ns0:value>
+                </ns0:block>
+              </ns0:value>
+              <ns0:statement name="DO0">
+                <ns0:block type="controls_if" id="zJc?CkCfJ0ACzmfX|Av-">
+                  <ns0:mutation elseif="1" else="1" />
+                  <ns0:value name="IF0">
+                    <ns0:block type="isObjectVisible" id="?%5]qWs6Xyy-sFGOz.u3">
+                      <ns0:value name="VALUE">
+                        <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                          <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                        </ns0:shadow>
+                        <ns0:block type="variables_get" id="8RBr:[G+bA1@uu9tW^o+">
+                          <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                    </ns0:block>
+                  </ns0:value>
+                  <ns0:statement name="DO0">
+                    <ns0:block type="show" id="|Bi8.Q8GT]$#XLIxx5DL">
+                      <ns0:value name="VALUE">
+                        <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                        </ns0:shadow>
+                        <ns0:block type="variables_get" id="o15MjtOiQuN_.UPK?MO~">
+                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:next>
+                        <ns0:block type="hide" id="I!cD~a;H63JrHU?#SQR7">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                              <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="!M77lPGQx4Cg;Xt7:^cX">
+                              <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="x*%w|BlB7KFxb9]L%=z3">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="KKYa7=LLo52@8n0?g_+1">
+                                  <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="+sANV7C7tn72|8-C7f`w">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                      <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="rxqpIlJ~XhgIs)HUpF=V">
+                                      <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="Ggv:@Js:OdA$x}6f^v)R">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="(n$6ksv;iEJ):=y7~tL;">
+                                          <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="1]lJ!LFnSbaAy[G,UNH+">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="T$Clhx`9}XD6gxWQ7,~k">
+                                              <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="IZi~}l^,JMCt4D9MKz%0">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="objectList" id="]M],R{63EPtSEzTJi#T}">
+                                                  <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="h{=ax7ZNfLzf5P%6u%q-">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="Q[AF@M.-uZw%zl{%K2^m">
+                                                      <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="{D+/t3wt!L_]d~}Hr*f3">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="k{oYl=@TG8DH^R0MW(D4">
+                                                          <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:next>
+                    </ns0:block>
+                  </ns0:statement>
+                  <ns0:value name="IF1">
+                    <ns0:block type="isObjectVisible" id="()v~0jOyQ^m:l!2^;gX(">
+                      <ns0:value name="VALUE">
+                        <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                          <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                        </ns0:shadow>
+                        <ns0:block type="variables_get" id="%L/M~nn.K^^@BOAvl^c_">
+                          <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                    </ns0:block>
+                  </ns0:value>
+                  <ns0:statement name="DO1">
+                    <ns0:block type="show" id="6+f|N)|cva!p23V9Z1qW">
+                      <ns0:value name="VALUE">
+                        <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                        </ns0:shadow>
+                        <ns0:block type="variables_get" id="V2+O]]oT:A=]B1X^CEUE">
+                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:next>
+                        <ns0:block type="hide" id="A{wgrk$$NF_JcP:.OixE">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                              <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="kI(K8h:[SAy+PQW7v)nl">
+                              <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="8Mw}wtnl8CxJ8eTa^jC0">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="KwbMiN8Zs@(OZz-0lXA=">
+                                  <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="/Y]wYn*B[XUtoOh_S$/-">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                      <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="KptEao-w4dn1JX`H^AR`">
+                                      <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="E23]q~}b)f.[UWP0t77a">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="11WR^py_p7@x/YaK{]SP">
+                                          <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="wAcn~#?P3ZerTB0!BBdQ">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="ic*_2UH.T5U8|?bD%JhH">
+                                              <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="ELm*aXbod;~l;t5}9BTj">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="objectList" id="RIiOnDp+%?*P2p(G5A+N">
+                                                  <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id=":^vXPk{mfXPzzb~*LH6@">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="4$ayR#J]dgs!M+y;),UU">
+                                                      <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="mzt2bBe--YeO$^8n239c">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="#|8t.k~dPvtjb-({z@:m">
+                                                          <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:next>
+                    </ns0:block>
+                  </ns0:statement>
+                  <ns0:statement name="ELSE">
+                    <ns0:block type="controls_if" id="7w!Gf@*Zqog6KmAceS5B">
+                      <ns0:mutation else="1" />
+                      <ns0:value name="IF0">
+                        <ns0:block type="isObjectVisible" id="$J?fEjo9n~3vX`V6$zhB">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                              <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                            </ns0:shadow>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:statement name="DO0">
+                        <ns0:block type="show" id="jXCu-Ww84Ofxn7kc-;nn">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="sEz4.~H:Vydy(osScGBv">
+                              <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                            </ns0:shadow>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="4o2kai^B{rOh3sbK6@S4">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="|R,p+0x[P_|1-oat#E-A">
+                                  <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="Y}jl5z3D$Y9UVgzyeKQq">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="Fh`4/cp/IC.9co7oC;a|">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id=",FdTr,1f`P[_%`c+g59T">
+                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id=")JiA11Md?9pguT20%XWg">
+                                      <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="OXxq}ej{F{vr*-aHcT{9">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="]Ey!fOXzJiS{Z7e|HxRf">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="P7pC1KE:XK.!Q_IVSRNP">
+                                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="%X|O)[va|E^l_+RHZFje">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="ssAIv_b}Ed7su9)Gm#.l">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="S11k*CcB]8zP+/ySsUqV">
+                                              <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="wayhkAMV#*!09cUqOkq;">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="MSINAh|~rOYO_p9=(dZ[">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="/tqs;h#d/e`,8]+#p_nU">
+                                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="+yc/vJJj5W[|#KcNpdH,">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="[zIG~n6Ow{K-]iizv_96">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="61-{2KMKr*YirZwDhU2M">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="uiL,AmZj$9*S12v5!b3c">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="6fZUFx#B:t3i)!0eKR2D">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="S{E06-vzH4MY)^oqq5#+">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="clhd4m@B/Zcfua}`4:sH">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="~.=CK4)^}8(4eHlGd+=F">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="_%lsP5XII?~U%pH]Im8M">
+                                                              <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="l{TF)rZu*#/.[C@lW_O0">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="9E9:;Dr-N.sY8]09`v^)">
+                                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                                </ns0:shadow>
+                                                                <ns0:block type="variables_get" id="T2^RCDhp%h9,O}-:]5}q">
+                                                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                                </ns0:block>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="eVdYb)`l78)MG8QY,F9:">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="%B*Vni0IW4Hqt5Ih^cKN">
+                                                                      <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                                                    </ns0:shadow>
+                                                                    <ns0:block type="variables_get" id="|7npMDcK$AFM!850#P9f">
+                                                                      <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                                    </ns0:block>
+                                                                  </ns0:value>
+                                                                  <ns0:next>
+                                                                    <ns0:block type="hide" id="tqnxrVNRs9om:Yh]`:I4">
+                                                                      <ns0:value name="VALUE">
+                                                                        <ns0:shadow type="objectList" id="|R,p+0x[P_|1-oat#E-A">
+                                                                          <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                                        </ns0:shadow>
+                                                                      </ns0:value>
+                                                                      <ns0:next>
+                                                                        <ns0:block type="hide" id="?Nmv#{))]aJdH{[PiiIN">
+                                                                          <ns0:value name="VALUE">
+                                                                            <ns0:shadow type="objectList" id="zreq}sg?iPf7]R_4O{xy">
+                                                                              <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                            </ns0:shadow>
+                                                                          </ns0:value>
+                                                                        </ns0:block>
+                                                                      </ns0:next>
+                                                                    </ns0:block>
+                                                                  </ns0:next>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:statement>
+                      <ns0:statement name="ELSE">
+                        <ns0:block type="controls_if" id="SuH$Q:k;%D7`uiBW?gR!">
+                          <ns0:value name="IF0">
+                            <ns0:block type="isObjectVisible" id="6C%zi]Ot/$)~]~hF_diZ">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="1/TBeC@Y7]6^LOgH|xcP">
+                                  <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                </ns0:shadow>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:statement name="DO0">
+                            <ns0:block type="show" id="q+m;I:UNf$e0Xh?gdmR4">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="==fl7]WqCB(tP!H8FE-H">
+                                  <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                </ns0:shadow>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="8}CI7@Z!q4vsKV2R^k`S">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="|R,p+0x[P_|1-oat#E-A">
+                                      <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="$jPVdA$SO?6oW@*|{0C1">
+                                      <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="lxhvp(,;3.qsgr0I0f|)">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id=",FdTr,1f`P[_%`c+g59T">
+                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="g`;3*KX7)fvio47xGD5q">
+                                          <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="G2chyCqPYCLw($l)`yhT">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="]Ey!fOXzJiS{Z7e|HxRf">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="v$tQTeg[]at:uC}W)fl;">
+                                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="Zy(uN(bN/(DCh4@GrRw!">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="ssAIv_b}Ed7su9)Gm#.l">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="hcLWbbAXL)c.IBCFm5|:">
+                                                  <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="Bqn~s=^^~EqLrj^T`zo]">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="MSINAh|~rOYO_p9=(dZ[">
+                                                      <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="variables_get" id="$r/,t(%L^wr5K(kABJD8">
+                                                      <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="tSXd^5~zE{#(aX@7~vr2">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="[zIG~n6Ow{K-]iizv_96">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="16#Iy]bU[H7D;?J+Cou(">
+                                                          <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="/GNpv$2mW#V]hM[}B3p*">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="6fZUFx#B:t3i)!0eKR2D">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="AOAZxGKbl$fASp[vxMfk">
+                                                              <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="#!;}vQM(1=z#)qZ:GydY">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="~.=CK4)^}8(4eHlGd+=F">
+                                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                </ns0:shadow>
+                                                                <ns0:block type="objectList" id="8Q|flZO$s(V?}a0Fn63]">
+                                                                  <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                </ns0:block>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="|tT[{iqCbtLq9DY)v=P_">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="9E9:;Dr-N.sY8]09`v^)">
+                                                                      <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                                    </ns0:shadow>
+                                                                    <ns0:block type="variables_get" id="Nj~M0Vi16$fk`Eu99`sQ">
+                                                                      <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                                    </ns0:block>
+                                                                  </ns0:value>
+                                                                  <ns0:next>
+                                                                    <ns0:block type="hide" id="9Jr+q?9JOJ#wFEdVZt9n">
+                                                                      <ns0:value name="VALUE">
+                                                                        <ns0:shadow type="objectList" id="%B*Vni0IW4Hqt5Ih^cKN">
+                                                                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                                                        </ns0:shadow>
+                                                                        <ns0:block type="variables_get" id="`fPT2-OWL1tF%%R(+]bu">
+                                                                          <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                                        </ns0:block>
+                                                                      </ns0:value>
+                                                                      <ns0:next>
+                                                                        <ns0:block type="hide" id="+it^pN/fu]Jh[JvZHX;%">
+                                                                          <ns0:value name="VALUE">
+                                                                            <ns0:shadow type="objectList" id="~.:wn[;=xQfauSi9,?!)">
+                                                                              <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                                            </ns0:shadow>
+                                                                          </ns0:value>
+                                                                          <ns0:next>
+                                                                            <ns0:block type="hide" id="z,h%gFKJO]$by4VJdqJO">
+                                                                              <ns0:value name="VALUE">
+                                                                                <ns0:shadow type="objectList" id="?H|Y9xtw.#eB:USJ8f(/">
+                                                                                  <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                                </ns0:shadow>
+                                                                              </ns0:value>
+                                                                            </ns0:block>
+                                                                          </ns0:next>
+                                                                        </ns0:block>
+                                                                      </ns0:next>
+                                                                    </ns0:block>
+                                                                  </ns0:next>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                        </ns0:block>
+                      </ns0:statement>
+                    </ns0:block>
+                  </ns0:statement>
+                </ns0:block>
+              </ns0:statement>
+              <ns0:next>
+                <ns0:block type="controls_if" id="C5/([]2QBalIvT4*gYr=">
+                  <ns0:value name="IF0">
+                    <ns0:block type="logic_compare" id="CHIM7gAeO?7iAFUg+cN4">
+                      <ns0:field name="OP">EQ</ns0:field>
+                      <ns0:value name="A">
+                        <ns0:block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="vr/(dcj^bgASpPkbH:[(">
+                          <ns0:value name="FIELD">
+                            <ns0:block type="text" id="3MR+7DilZ6G7RB{=1r#u">
+                              <ns0:field name="TEXT">id</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:value name="B">
+                        <ns0:block type="text" id="|e^bkj]aT};{zU*B[X!G">
+                          <ns0:field name="TEXT">two_seater</ns0:field>
+                        </ns0:block>
+                      </ns0:value>
+                    </ns0:block>
+                  </ns0:value>
+                  <ns0:statement name="DO0">
+                    <ns0:block type="controls_if" id="$V!`)t_1.{[2JgLsK6vD">
+                      <ns0:mutation elseif="2" else="1" />
+                      <ns0:value name="IF0">
+                        <ns0:block type="isObjectVisible" id="wW!58]rthE=X3:G[K3j]">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                              <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="LQ-jl%/D|g|;{8H_G:b.">
+                              <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:statement name="DO0">
+                        <ns0:block type="show" id="1U2PSy%.NIU=3;qPyX8c">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="n$K@h@#0l+}[2=@!{+i]">
+                              <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="t~]b5!IXi,]a28U2CAm|">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                  <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="vfR:euF@{sDiZ;%|7McI">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="AQL:5m2}7g|!X)9?@@S@">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="7i0GN6D2I!4JKiG[Lr@z">
+                                      <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="EVmbI_TB[M2#}bhLDZPZ">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="i,|+=ZL`3)LoND/AF0M@">
+                                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="+CS(]Odl~Uj)oTV?UY%n">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="Xr5jT*59*)no(o(GFDq$">
+                                              <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="ED5VcEN(*nWq%b=$?XvN">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="sq%rTrj)t8JprJL~vE$J">
+                                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="`=9?b3os_}}.86-3:Jc1">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id=")J[C)E83w+7^=m6FfZVb">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="r9xz9v(#%L|8pv1%(VoH">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="buQcULG;rbgk6?4lo2_s">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="^fh;k6@ohOGS@^QE9,Px">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="nQZN.+heVD:4sYcC:@md">
+                                                              <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="otC3gR3{BiS.$ig;6Cc,">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="CVpFmJBMG8A:Pr@z5_~(">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="dUKD;vjps]7X!gm~nCVR">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="pqQ{;~Nx!S:y=a?M0`KY">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:statement>
+                      <ns0:value name="IF1">
+                        <ns0:block type="isObjectVisible" id="{Shrp1;Gk(r+R2ytCAE;">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                              <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="?iaY]-kW59VBuAfa9%fK">
+                              <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:statement name="DO1">
+                        <ns0:block type="show" id="bX$$_0-(c9W#]h8p+J:9">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="Vz8_KjKT6{B9A5R-)[RB">
+                              <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="|%@^F3pqMufmY!;W)lL+">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                  <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="dQ#B+yo[,l1I3}UT4$)]">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="-FJ!z`$Hi(!YdlA,.5WQ">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="]J!}=#,u3b8b8cHYWF/A">
+                                      <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="{Ko7r,1`22dwTs`jlN^1">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="D6XaM$}P4VimHkvbY`-!">
+                                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="M?[g]p4,/1O[Kxklf-yo">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="fSWmGu|zx=cG7_]#?J~T">
+                                              <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="1=|Xr7J,bfyW6{]`A6sY">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="itBn[mOZm2Y[CyE1QER_">
+                                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="nw5llj7PUNb#}D;}rLse">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="B3}t7G##%ald8K-/yUs`">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="[Aj~QgNxtsQi?6z~cOuL">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="HNs}r(QKB+Fe=DBEiT5*">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="Rf4iIm6[CeI]7%wiv[km">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="E.aRWF;x4[?ot[HA2n`]">
+                                                              <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="f]4bSEv^K4%NhPW.QbB*">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="P11?)m6#xmDXH;~XjonM">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="G9wy^D7mzx=d+?4Qo%%)">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="M=k*VfEaXG*ZqRm,RR%g">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:statement>
+                      <ns0:value name="IF2">
+                        <ns0:block type="isObjectVisible" id="zDfPyFz4K*+9V6HfZK4e">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                              <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="WYa$?j[k03`*Kui)^z{P">
+                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:statement name="DO2">
+                        <ns0:block type="show" id="](f6{-Km|jQV44;p*O;X">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="V+^^4u-lLU_4A4$3u9/~">
+                              <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="ZH,khaq$/K+Iv40|!MGP">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                  <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="Fu7yW.IVXcgEu{`JIavB">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="r_u`ccvkRY2(auBa1r4(">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="=s^hdyw}3I.kN(g|mOb0">
+                                      <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="W#=Nx[tQyN8JH}j2l#68">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="jfucxE;$.G$V?EKPP-U?">
+                                          <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="4-V7hEho]]j.ZY`{TdyP">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="R40PU`qnR=ZBi?rG+at_">
+                                              <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="}L2{f[6_?A{)Q{bM:oNQ">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="Uf`(.t:iW{{X~0D1spPd">
+                                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="!OUimH^{g8b`|y=jernx">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id=",BXeFuIoD=c_~_C3z|mJ">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="{)749H:Iyrn)mq]VGGt*">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="w9(FDC2gcGttS{nA5nC8">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="O]:Z32nFsFoP4lm0;IpP">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="xA0a,pb9`~%oUYzyJ/l;">
+                                                              <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                            </ns0:shadow>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="WkQ:PSgRI.~BJWhn{RD_">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="h^YE1ZOA.6j%Y2,_K@3$">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="E)KtBj9S,HCl2iG*jXCM">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                    </ns0:shadow>
+                                                                    <ns0:block type="objectList" id="AbNX:!P;8E1MDL#pJH4T">
+                                                                      <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                    </ns0:block>
+                                                                  </ns0:value>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:statement>
+                      <ns0:statement name="ELSE">
+                        <ns0:block type="show" id="+b)$.SmA,*O4(2r!L`56">
+                          <ns0:value name="VALUE">
+                            <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                            </ns0:shadow>
+                            <ns0:block type="variables_get" id="ezLRB0)Afx,hf$,=0G?K">
+                              <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:next>
+                            <ns0:block type="hide" id="Cwvqqj?H{3,^E33_M*)j">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id=":k]vXa]uX4`xD`Al0038">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="|?NX}}(xJ;k?;-BU]|Wb">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                      <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="r)32oI@);2~qj(7_GH_v">
+                                      <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="vp0RNHGL(]V7}!aa6+V^">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                          <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="Pe}J@M8u-2eT`JKUDy=O">
+                                          <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="}aX.d:,qCanxHs$ogymQ">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="U(K%H56Y~kNxeMY{4JO!">
+                                              <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="j:;dvc8ONY(Uu#Gp:oJ[">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="^)C!?ek5KfVZ=c;TN:;|">
+                                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="x1R4G|{[uHBO^(hOv}C5">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                                      <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="variables_get" id="VVN[d`Z]n0j)GsuI2i-!">
+                                                      <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="lByAc%7Q1Kjg,y|Z{49r">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="~3Lcm,BiN{.W+hww?vo?">
+                                                          <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="yQUyTinhNrg^RrJDbTwY">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="4^E}ZfLi!wq?L+7=trU+">
+                                                              <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="_.Nd_pdB;~[vSiuKqB*I">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="d,[,,oC)u{MSeN:Q8n[o">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield_3_Short</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="dyiDnR`jr0_,+wH~3xqs">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="N/.w3,?7=:#79J$^@^a3">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                  <ns0:next>
+                                                                    <ns0:block type="hide" id="i=FWrbA7D^Im,)$R^AMA">
+                                                                      <ns0:value name="VALUE">
+                                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                        </ns0:shadow>
+                                                                        <ns0:block type="objectList" id="Ne#FI|lb=Ps2|w!ww8As">
+                                                                          <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                        </ns0:block>
+                                                                      </ns0:value>
+                                                                    </ns0:block>
+                                                                  </ns0:next>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:next>
+                        </ns0:block>
+                      </ns0:statement>
+                    </ns0:block>
+                  </ns0:statement>
+                  <ns0:next>
+                    <ns0:block type="controls_if" id="9ZCfByeOMrC[B(0`V{/`">
+                      <ns0:value name="IF0">
+                        <ns0:block type="logic_compare" id="!WgU5:|m3-RWr]!gk}-S">
+                          <ns0:field name="OP">EQ</ns0:field>
+                          <ns0:value name="A">
+                            <ns0:block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="3,SL(,J6ZXMp@c!$tUZG">
+                              <ns0:value name="FIELD">
+                                <ns0:block type="text" id="VVW)BP)Sn[fD%e#O2,Nh">
+                                  <ns0:field name="TEXT">id</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:value name="B">
+                            <ns0:block type="text" id="B*aD]E.lAKSFe{#BB:Ed">
+                              <ns0:field name="TEXT">three_seater</ns0:field>
+                            </ns0:block>
+                          </ns0:value>
+                        </ns0:block>
+                      </ns0:value>
+                      <ns0:statement name="DO0">
+                        <ns0:block type="controls_if" id=",|9[6OfAT(;X^+,1%di^">
+                          <ns0:mutation elseif="2" else="1" />
+                          <ns0:value name="IF0">
+                            <ns0:block type="isObjectVisible" id="7hr#IT_ov-|v-:`i@s+c">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                                  <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id=")vt5l6z09/6LP_}e*+WJ">
+                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:statement name="DO0">
+                            <ns0:block type="show" id="Xp6!;6{~umc%0{+W:[aS">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="F!nVo1v:6-x#[X^}F%Wp">
+                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="Al2Z5.X4~0v[/o4919j]">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                      <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="x_ryO.r{:`MglLUCkox|">
+                                      <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="hq90pHK4*Ohe!c}|h)tK">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="5WY9klMvj/24:3JX=I%w">
+                                          <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="m6Y8ENjQI{5!|+[~};19">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="/a6ggy)clm6~]((x6DY@">
+                                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="w|8|F@8=lyXEbKa[(T8r">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="r!c7A9utg/1f|4cM{f,N">
+                                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="Xbe%K!up#Wjt2h+-eCv-">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="JK@f^QjWh-3*~KmKUcxp">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="YZiyN7/r-2^y8o~LNI[P">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="_9(u?T{#jEjOhc=`uG5w">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="y;j%E;#*J,D#8{llXfeW">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="(RPR1^P-A;DO;N`n.]7A">
+                                                              <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="$1.Trx3j!Of{tgiV/p?:">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="e::YzQXiVLIm)sn-p}{g">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="V,^3%Pv30Z?SjK}TAn{6">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="9ryH(Up5g]#lWJLur9q:">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                          <ns0:value name="IF1">
+                            <ns0:block type="isObjectVisible" id="C|~!E4@::`q#Tu:AM=tE">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                                  <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="@ej0?g1X|@F[(N:H2Uo}">
+                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:statement name="DO1">
+                            <ns0:block type="show" id="Hu5]F.7az4ePzs7|8cS~">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="JV+n+@8}E6%o`~Up;_[5">
+                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="E{X;jCfZQ8LT7=$L6%?H">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                      <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="3|?.3ssD/)rW!@[;[*6W">
+                                      <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="]n?)fCszdN@v^S~i4Q:t">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="]1?H8zET(i-e-C%-T#?u">
+                                          <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="h5FuEftpORx9V}oZ|bG2">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="SdRyqQ@]esG1(|ym@h(s">
+                                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="kkQ7/`Z9ZI/1*Zmt6l{Z">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="j1~d1ex/:@RA0S8;Ssc4">
+                                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="2_|]n{a!h[R7gVmrF1Mj">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="objectList" id="Z.~*w?G!Dc|+mB^I$k;U">
+                                                      <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="c@$tIVcO9Uv[S{zrQn3h">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="rt:eonmi}[M+PTvvB.?^">
+                                                          <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="*Rc/(4wDD}q8Yl9kdY0e">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="c@0v#hcnUFen7/3/UtJa">
+                                                              <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                            </ns0:shadow>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="F;L5qMk:=%?!(kS+J!Me">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="_MI?}Bg$nydW7V[k};pe">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="Zsj])$Nn(RT4W%!vqK/Z">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                    </ns0:shadow>
+                                                                    <ns0:block type="objectList" id="d;[DckP3_V9uj.n`TSbq">
+                                                                      <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                    </ns0:block>
+                                                                  </ns0:value>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                          <ns0:value name="IF2">
+                            <ns0:block type="isObjectVisible" id="y.u-;tf_m1bfsd_V]I8-">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@C]+G+Ly^?%B)i1(B_4s">
+                                  <ns0:field name="FIELDNAME">sofa_two_frame</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="xcR.A6=}?KN)N}([Ls,E">
+                                  <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:statement name="DO2">
+                            <ns0:block type="show" id="rBr+I.wa9vXz6|#YT60S">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="C/rmOjo`*ST9DRG}E.H7">
+                                  <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="u@Z$k(S0!(dVXI5FPpQ=">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id=".@Z8-(FcuT{dz2Me|Z+L">
+                                      <ns0:field name="FIELDNAME">sofa_Corver_arms_standard.001</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="cG*HIi,K(**NZHO*MCm#">
+                                      <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="ib|$d;4;3JlNv+Ia7Ml6">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="*Ub[LtYn0BI=Z.,K,qPj">
+                                          <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="Dg4hm=SZj[(6`htFX7Gi">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                              <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="~_,qw6c:k)N+xkRa%87C">
+                                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="R$k@nU{LP5)SRNl[tjC8">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                  <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="oQ$::u,[FtkTciqDG(+)">
+                                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="~cq8lx}[J:#cf;3z@[vg">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                                      <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="variables_get" id="2-I#l!^7g[Tj?4`XIPM*">
+                                                      <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="E.sn7-7C{xaNk|tNyF=a">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="RA,ayK}`G#f#gam/-i1G">
+                                                          <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="U}E%#pob^Q,Mm#{O|]8z">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="DN@TyMz}-OHQK%LD9qGW">
+                                                              <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="9ITk9!f]VpHP4-E:3.P2">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="hT!meP=OlfvRHuJ}x_T(">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="8d~(csl)ZO:kNrS`R@bd">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="sJOoO-uL3LpxvOl_~2Sg">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                  <ns0:next>
+                                                                    <ns0:block type="hide" id="GL][C~y11JGNk`~5*{#n">
+                                                                      <ns0:value name="VALUE">
+                                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                        </ns0:shadow>
+                                                                        <ns0:block type="objectList" id="55pGkNalx:CiwWCd1@PD">
+                                                                          <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                        </ns0:block>
+                                                                      </ns0:value>
+                                                                    </ns0:block>
+                                                                  </ns0:next>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                          <ns0:statement name="ELSE">
+                            <ns0:block type="show" id="sc2]77G2vRw_j~634mZ*">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="@QN0:3Gca6z@bnlaX+BG">
+                                  <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="j6Ik3~]IRhA;Qc_o:`TD">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="d`fN1n1!XwupQj4`r0n]">
+                                      <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="%bgo4l.qSWbJ2g:c+?F!">
+                                      <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id="*o6NbzO;vlcp#QAvCPig">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="30l2D=Gwtvl.PD%Fs^ql">
+                                          <ns0:field name="FIELDNAME">sofa_two_arms_wide</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="8NVT;LR@;ZmPD9Xg5/}D">
+                                          <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="jFo@!f-@X;b^7UTW6qmU">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="3NJwF`XYu:,xgQ-=h*!b">
+                                              <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="[(PfjEf:s^`]s?]F%hDk">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="Q2(PO[G=aWtV8!Mk:L=T">
+                                                  <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id="]^#_;RR!Q!Hkvd)]4)l,">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="variables_get" id="#E0W*9etznl$|h#?*z1;">
+                                                      <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="BlE@`@dH*etm+#QWrK`K">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="qqj^T3QZ5dZ^lBc~=Bu.">
+                                                          <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="{?VPV~af+`XpOv]P3V?f">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="t;+S1LQRp?;4Ik|-1a?b">
+                                                              <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="2;-lq~4g=l`Of*/2f0zb">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="M{G_XU59Pk9J!KyMfI4C">
+                                                                  <ns0:field name="FIELDNAME">Chesterfield 2 seather</ns0:field>
+                                                                </ns0:shadow>
+                                                              </ns0:value>
+                                                              <ns0:next>
+                                                                <ns0:block type="hide" id="0pnGy4!79o9e!=@SWUP=">
+                                                                  <ns0:value name="VALUE">
+                                                                    <ns0:shadow type="objectList" id="/w[7a:-U2j=5:N;:?QJj">
+                                                                      <ns0:field name="FIELDNAME">Chesterfield 1 seather</ns0:field>
+                                                                    </ns0:shadow>
+                                                                  </ns0:value>
+                                                                  <ns0:next>
+                                                                    <ns0:block type="hide" id="K2;qTU$TGJy*(C!X$:j;">
+                                                                      <ns0:value name="VALUE">
+                                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                        </ns0:shadow>
+                                                                        <ns0:block type="objectList" id="{~g#L67MZ_iT^@[x$k1h">
+                                                                          <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                        </ns0:block>
+                                                                      </ns0:value>
+                                                                    </ns0:block>
+                                                                  </ns0:next>
+                                                                </ns0:block>
+                                                              </ns0:next>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                        </ns0:block>
+                      </ns0:statement>
+                      <ns0:next>
+                        <ns0:block type="controls_if" id="F4K{)E!IrG`SUY`ZXc$t">
+                          <ns0:value name="IF0">
+                            <ns0:block type="logic_compare" id="O?jdfBJ/pVfJe[O*a*fS">
+                              <ns0:field name="OP">EQ</ns0:field>
+                              <ns0:value name="A">
+                                <ns0:block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="f@$pM1PI),T0(Z}V3zi:">
+                                  <ns0:value name="FIELD">
+                                    <ns0:block type="text" id="]6i,q$JjXb.dXmzT9wRT">
+                                      <ns0:field name="TEXT">id</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:value name="B">
+                                <ns0:block type="text" id="e1b7k~.A]=TCT~_Ey3rb">
+                                  <ns0:field name="TEXT">corner</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                            </ns0:block>
+                          </ns0:value>
+                          <ns0:statement name="DO0">
+                            <ns0:block type="show" id="!~D$X(DJHdt!KN4/{plE">
+                              <ns0:value name="VALUE">
+                                <ns0:shadow type="objectList" id="@x*v:Wxe2}x=.D!xV/O1">
+                                  <ns0:field name="FIELDNAME">sofa_two_arms_low</ns0:field>
+                                </ns0:shadow>
+                                <ns0:block type="variables_get" id="IK`Z5VwKin?0.S[F-/Gv">
+                                  <ns0:field name="VAR" id="_/)@O=1mh=$5SYK@~XSM">Standard_Corner</ns0:field>
+                                </ns0:block>
+                              </ns0:value>
+                              <ns0:next>
+                                <ns0:block type="hide" id="Uhb?MHjf!jYtX?~`VS5r">
+                                  <ns0:value name="VALUE">
+                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                    </ns0:shadow>
+                                    <ns0:block type="variables_get" id="oL%ZoUS@MMX}/pJ.9A}9">
+                                      <ns0:field name="VAR" id="_H_F/(fxme-{ftnTpj[8">Standard_Two_seater</ns0:field>
+                                    </ns0:block>
+                                  </ns0:value>
+                                  <ns0:next>
+                                    <ns0:block type="hide" id=".hf$*h23/h~jm$nPpHI2">
+                                      <ns0:value name="VALUE">
+                                        <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                        </ns0:shadow>
+                                        <ns0:block type="variables_get" id="h8|}{](tpy~[mSDBX(`Y">
+                                          <ns0:field name="VAR" id="nYCH$h=j3+ThPC532DgU">Standard_Three_Seater</ns0:field>
+                                        </ns0:block>
+                                      </ns0:value>
+                                      <ns0:next>
+                                        <ns0:block type="hide" id="ndDqb6(7*%9l}:I!yrcc">
+                                          <ns0:value name="VALUE">
+                                            <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                            </ns0:shadow>
+                                            <ns0:block type="variables_get" id="hq)3Bgue}+rG5T^L^zIF">
+                                              <ns0:field name="VAR" id="tN/gA5cuX*|Z5|U#(|6u">Peru_1_seather_Standard_cushion</ns0:field>
+                                            </ns0:block>
+                                          </ns0:value>
+                                          <ns0:next>
+                                            <ns0:block type="hide" id="e%dV`euasaNsL$G5`GzV">
+                                              <ns0:value name="VALUE">
+                                                <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                </ns0:shadow>
+                                                <ns0:block type="variables_get" id="i#*rONhJq|k4oN#/tWV9">
+                                                  <ns0:field name="VAR" id="X4O~PeW[^i_,sPk)OH]5">Peru_2_seather_Standard_cushion</ns0:field>
+                                                </ns0:block>
+                                              </ns0:value>
+                                              <ns0:next>
+                                                <ns0:block type="hide" id=",oYRLk-av[3cl+./c?wg">
+                                                  <ns0:value name="VALUE">
+                                                    <ns0:shadow type="objectList" id="4E{tT}+d]`#s76BG-I:c">
+                                                      <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                    </ns0:shadow>
+                                                    <ns0:block type="variables_get" id="6k!x%]+{E*t,ug*j)v|N">
+                                                      <ns0:field name="VAR" id="V3/x}U6[00RW)YGS,Yt8">Peru_3_seather_Standardcushion</ns0:field>
+                                                    </ns0:block>
+                                                  </ns0:value>
+                                                  <ns0:next>
+                                                    <ns0:block type="hide" id="ysmnW7vM+uC|%MKrYT`j">
+                                                      <ns0:value name="VALUE">
+                                                        <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                          <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                        </ns0:shadow>
+                                                        <ns0:block type="objectList" id="3[YaYq+trmg[1FtSrQ4.">
+                                                          <ns0:field name="FIELDNAME">Sofa.014</ns0:field>
+                                                        </ns0:block>
+                                                      </ns0:value>
+                                                      <ns0:next>
+                                                        <ns0:block type="hide" id="ykV2eHG0[Hp~a7a8$Nu[">
+                                                          <ns0:value name="VALUE">
+                                                            <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                              <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                            </ns0:shadow>
+                                                            <ns0:block type="objectList" id="B7uX)6p`37L27$;$Lm6v">
+                                                              <ns0:field name="FIELDNAME">Sofa.010</ns0:field>
+                                                            </ns0:block>
+                                                          </ns0:value>
+                                                          <ns0:next>
+                                                            <ns0:block type="hide" id="1kGr]H0MzcJZCRd_m=KB">
+                                                              <ns0:value name="VALUE">
+                                                                <ns0:shadow type="objectList" id="-8C{HgWgTzyShz)sQ}EV">
+                                                                  <ns0:field name="FIELDNAME">sofa_three_arms_standard</ns0:field>
+                                                                </ns0:shadow>
+                                                                <ns0:block type="objectList" id="Z~Y:sZ]}]Rzgk6KU1h)K">
+                                                                  <ns0:field name="FIELDNAME">Sofa.001</ns0:field>
+                                                                </ns0:block>
+                                                              </ns0:value>
+                                                            </ns0:block>
+                                                          </ns0:next>
+                                                        </ns0:block>
+                                                      </ns0:next>
+                                                    </ns0:block>
+                                                  </ns0:next>
+                                                </ns0:block>
+                                              </ns0:next>
+                                            </ns0:block>
+                                          </ns0:next>
+                                        </ns0:block>
+                                      </ns0:next>
+                                    </ns0:block>
+                                  </ns0:next>
+                                </ns0:block>
+                              </ns0:next>
+                            </ns0:block>
+                          </ns0:statement>
+                        </ns0:block>
+                      </ns0:next>
+                    </ns0:block>
+                  </ns0:next>
+                </ns0:block>
+              </ns0:next>
+            </ns0:block>
+          </ns0:statement>
+        </ns0:block>
+      </ns0:statement>
+    </ns0:block>
+    

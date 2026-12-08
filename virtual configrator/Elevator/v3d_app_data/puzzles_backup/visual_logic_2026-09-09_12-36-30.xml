@@ -1,0 +1,32 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="false" scrollx="20" scrolly="0" scale="0.9"></tab>
+  <tab name="New Tab" type="CommonTab" active="true" scrollx="66.64535522460938" scrolly="80.36619567871094" scale="1">
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/loadConfiguratorData" id="@7=QH59H%#qGmP/=e=m1" x="70" y="170">
+      <value name="CATEGORIES_CSV">
+        <block type="text" id="D,Dm)3yegtxC9O(+(l|q">
+          <field name="TEXT">configurator-ui/categories.csv</field>
+        </block>
+      </value>
+      <value name="OPTIONS_CSV">
+        <block type="text" id="*=BLXdbu8:7#h;H2dl_c">
+          <field name="TEXT">configurator-ui/options.csv</field>
+        </block>
+      </value>
+      <value name="SETTINGS_CSV">
+        <block type="text" id="J=3hD)o2[Yi3Om}:QYRa">
+          <field name="TEXT">configurator-ui/settings.csv</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="ReusableConfiguratorUI/buildConfiguratorUI" id="h(~d~eKn1Rq#1_]SR=@%">
+          <value name="CSS_PATH">
+            <block type="text" id=":WYl~8%!%xJk^V_cB~4R">
+              <field name="TEXT">configurator-ui/configurator-ui.css</field>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+  </tab>
+  <editorsettings viewport-x="1134" viewport-y="37" viewport-w="768" viewport-h="455.5" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

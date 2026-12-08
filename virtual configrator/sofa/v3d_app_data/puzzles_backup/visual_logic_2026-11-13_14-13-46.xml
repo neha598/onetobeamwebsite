@@ -1,0 +1,88 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="false" scrollx="10.23897552490223" scrolly="-34.478374481201115" scale="0.8780013923847738">
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/loadConfiguratorData" id="@7=QH59H%#qGmP/=e=m1" x="170" y="530">
+      <value name="CATEGORIES_CSV">
+        <block type="text" id="D,Dm)3yegtxC9O(+(l|q">
+          <field name="TEXT">configurator-ui/categories.csv</field>
+        </block>
+      </value>
+      <value name="OPTIONS_CSV">
+        <block type="text" id="*=BLXdbu8:7#h;H2dl_c">
+          <field name="TEXT">configurator-ui/options.csv</field>
+        </block>
+      </value>
+      <value name="SETTINGS_CSV">
+        <block type="text" id="J=3hD)o2[Yi3Om}:QYRa">
+          <field name="TEXT">configurator-ui/settings.csv</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="ReusableConfiguratorUI/buildConfiguratorUI" id="h(~d~eKn1Rq#1_]SR=@%">
+          <value name="CSS_PATH">
+            <block type="text" id=":WYl~8%!%xJk^V_cB~4R">
+              <field name="TEXT">configurator-ui/configurator-ui.css</field>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="initSettings" id="@H[SO]VsQZvsu{+IcG*@" x="810" y="550">
+      <field name="LOAD_COMP_ASSETS">FALSE</field>
+      <field name="FULLSCREEN">TRUE</field>
+      <field name="BKG_TRANSPARENCY">TRUE</field>
+      <field name="PRESERVE_DRAW_BUF">FALSE</field>
+      <field name="FADE_ANNOTATIONS">TRUE</field>
+    </block>
+  </tab>
+  <tab name="New Tab" type="CommonTab" active="true" scrollx="25.000000000000227" scrolly="0" scale="0.9">
+    <block xmlns="https://developers.google.com/blockly/xml" type="hide" id="q[#$Y[EF(G=p[;m#fir}" x="130" y="210">
+      <value name="VALUE">
+        <shadow type="objectList" id="E88l56mZ}@Thq?dUtq{G">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="allObjectList" id="frspz5cEi*Bo_^Un*z5x"></block>
+      </value>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="show" id="%:1hL#{8LJ[LZgNtQcFr" x="130" y="290">
+      <value name="VALUE">
+        <shadow type="objectList" id="9`oDyxES}DnwJ4$]lPj9">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="lists_create_with" id="W/mOhZ|/#9m}Ws;W3Ss{">
+          <mutation items="12"></mutation>
+          <value name="ADD0">
+            <block type="objectList" id="p@2;{uw/O_zHUlcQSp{j">
+              <field name="FIELDNAME">sofa_two_arms_standard</field>
+            </block>
+          </value>
+          <value name="ADD1">
+            <block type="objectList" id="xcWgiUE*9!~{GMu~e*g4">
+              <field name="FIELDNAME">sofa_two_module_1</field>
+            </block>
+          </value>
+          <value name="ADD2">
+            <block type="objectList" id="ZkqZ_s/KN9A=r9]N.BgQ">
+              <field name="FIELDNAME">sofa_two_module_2</field>
+            </block>
+          </value>
+          <value name="ADD3">
+            <block type="objectList" id="dLlRy5Rf@:`)^h@K7H2T">
+              <field name="FIELDNAME">sofa_two_pillows</field>
+            </block>
+          </value>
+          <value name="ADD4">
+            <block type="objectList" id="W.ZO~/0g|5o3=TP!OFN9">
+              <field name="FIELDNAME">sofa_two_frame</field>
+            </block>
+          </value>
+          <value name="ADD5">
+            <block type="objectList" id="1Jb==*W-HYQBh.x!.V`b">
+              <field name="FIELDNAME">sofa_two_legs</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+  </tab>
+  <editorsettings viewport-x="1134" viewport-y="37" viewport-w="768" viewport-h="455.5" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

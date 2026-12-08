@@ -1,0 +1,561 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="false">
+    <variables></variables>
+    <block type="initSettings" id="init_settings_1" x="40" y="40">
+      <field name="LOAD_COMP_ASSETS">FALSE</field>
+      <field name="FULLSCREEN">TRUE</field>
+      <field name="BKG_TRANSPARENCY">FALSE</field>
+      <field name="PRESERVE_DRAW_BUF">FALSE</field>
+      <field name="FADE_ANNOTATIONS">TRUE</field>
+      <field name="USE_HDR">TRUE</field>
+      <field name="USE_MSAA">TRUE</field>
+      <field name="PREVENT_RETINA">FALSE</field>
+      <field name="USE_PRELOADER">TRUE</field>
+      <field name="WAIT_LOAD_IMAGES">TRUE</field>
+    </block>
+  </tab>
+  <tab name="Main" type="CommonTab" active="true">
+    <variables>
+      <variable id="var_baysCount">baysCount</variable>
+      <variable id="var_levelsCount">levelsCount</variable>
+      <variable id="var_presetId">presetId</variable>
+      <variable id="var_frontState">frontState</variable>
+      <variable id="var_stylingState">stylingState</variable>
+      <variable id="var_shelfMatName">shelfMatName</variable>
+      <variable id="var_poleMatName">poleMatName</variable>
+      <variable id="var_curBays">curBays</variable>
+      <variable id="var_curLevels">curLevels</variable>
+      <variable id="var_curPreset">curPreset</variable>
+      <variable id="var_curStyling">curStyling</variable>
+      <variable id="var_curShelfMat">curShelfMat</variable>
+      <variable id="var_curPoleMat">curPoleMat</variable>
+    </variables>
+
+    <!-- Initial State on Scene Load -->
+    <block type="variables_set" id="init_cur_bays" x="30" y="30">
+      <field name="VAR" id="var_curBays">curBays</field>
+      <value name="VALUE">
+        <block type="math_number" id="num_init_bays"><field name="NUM">3</field></block>
+      </value>
+      <next>
+        <block type="variables_set" id="init_cur_levels">
+          <field name="VAR" id="var_curLevels">curLevels</field>
+          <value name="VALUE">
+            <block type="math_number" id="num_init_levels"><field name="NUM">5</field></block>
+          </value>
+          <next>
+            <block type="variables_set" id="init_cur_preset">
+              <field name="VAR" id="var_curPreset">curPreset</field>
+              <value name="VALUE">
+                <block type="text" id="txt_init_preset"><field name="TEXT">mixed</field></block>
+              </value>
+              <next>
+                <block type="variables_set" id="init_cur_styling">
+                  <field name="VAR" id="var_curStyling">curStyling</field>
+                  <value name="VALUE">
+                    <block type="text" id="txt_init_styling"><field name="TEXT">show</field></block>
+                  </value>
+                  <next>
+                    <block type="procedures_callnoreturn" id="call_init_bays">
+                      <mutation name="applyBays"><arg name="baysCount"></arg></mutation>
+                      <value name="ARG0"><block type="math_number" id="n_3"><field name="NUM">3</field></block></value>
+                      <next>
+                        <block type="procedures_callnoreturn" id="call_init_levels">
+                          <mutation name="applyLevels"><arg name="levelsCount"></arg></mutation>
+                          <value name="ARG0"><block type="math_number" id="n_5"><field name="NUM">5</field></block></value>
+                          <next>
+                            <block type="procedures_callnoreturn" id="call_init_preset">
+                              <mutation name="applyPreset"><arg name="presetId"></arg></mutation>
+                              <value name="ARG0"><block type="text" id="t_mixed"><field name="TEXT">mixed</field></block></value>
+                              <next>
+                                <block type="procedures_callnoreturn" id="call_init_fronts">
+                                  <mutation name="applyFrontsOpen"><arg name="frontState"></arg></mutation>
+                                  <value name="ARG0"><block type="text" id="t_closed"><field name="TEXT">closed</field></block></value>
+                                  <next>
+                                    <block type="procedures_callnoreturn" id="call_init_styling">
+                                      <mutation name="applyStyling"><arg name="stylingState"></arg></mutation>
+                                      <value name="ARG0"><block type="text" id="t_show"><field name="TEXT">show</field></block></value>
+                                      <next>
+                                        <block type="procedures_callnoreturn" id="call_init_shelf_mat">
+                                          <mutation name="applyShelfMaterial"><arg name="shelfMatName"></arg></mutation>
+                                          <value name="ARG0"><block type="text" id="t_lwb"><field name="TEXT">Line Wood Brown</field></block></value>
+                                          <next>
+                                            <block type="procedures_callnoreturn" id="call_init_pole_mat">
+                                              <mutation name="applyPoleMaterial"><arg name="poleMatName"></arg></mutation>
+                                              <value name="ARG0"><block type="text" id="t_bmm"><field name="TEXT">Black_Metal_Mirror</field></block></value>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </next>
+    </block>
+
+    <!-- Procedure: applyBays(baysCount) -->
+    <block type="procedures_defnoreturn" id="proc_applyBays" x="30" y="340">
+      <mutation><arg name="baysCount" varid="var_baysCount"></arg></mutation>
+      <field name="NAME">applyBays</field>
+      <comment pinned="false" h="80" w="280">Drives Bay_2..Bay_6 shape keys on Modular_Shelving and updates bay-dependent visibility.</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_bays">
+          <field name="VAR" id="var_curBays">curBays</field>
+          <value name="VALUE"><block type="variables_get" id="get_bc_0"><field name="VAR" id="var_baysCount">baysCount</field></block></value>
+          <next>
+            <block type="controls_ifelse" id="if_bay2">
+              <value name="IF0"><block type="logic_compare" id="cmp_b2"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gb2"><field name="VAR" id="var_baysCount">baysCount</field></block></value><value name="B"><block type="math_number" id="mb2"><field name="NUM">2</field></block></value></block></value>
+              <statement name="DO0"><block type="setMorphFactor" id="m_b2_1"><field name="TARGET_NAME">Bay_2</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+              <statement name="ELSE"><block type="setMorphFactor" id="m_b2_0"><field name="TARGET_NAME">Bay_2</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+              <next>
+                <block type="controls_ifelse" id="if_bay3">
+                  <value name="IF0"><block type="logic_compare" id="cmp_b3"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gb3"><field name="VAR" id="var_baysCount">baysCount</field></block></value><value name="B"><block type="math_number" id="mb3"><field name="NUM">3</field></block></value></block></value>
+                  <statement name="DO0"><block type="setMorphFactor" id="m_b3_1"><field name="TARGET_NAME">Bay_3</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                  <statement name="ELSE"><block type="setMorphFactor" id="m_b3_0"><field name="TARGET_NAME">Bay_3</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                  <next>
+                    <block type="controls_ifelse" id="if_bay4">
+                      <value name="IF0"><block type="logic_compare" id="cmp_b4"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gb4"><field name="VAR" id="var_baysCount">baysCount</field></block></value><value name="B"><block type="math_number" id="mb4"><field name="NUM">4</field></block></value></block></value>
+                      <statement name="DO0"><block type="setMorphFactor" id="m_b4_1"><field name="TARGET_NAME">Bay_4</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                      <statement name="ELSE"><block type="setMorphFactor" id="m_b4_0"><field name="TARGET_NAME">Bay_4</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                      <next>
+                        <block type="controls_ifelse" id="if_bay5">
+                          <value name="IF0"><block type="logic_compare" id="cmp_b5"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gb5"><field name="VAR" id="var_baysCount">baysCount</field></block></value><value name="B"><block type="math_number" id="mb5"><field name="NUM">5</field></block></value></block></value>
+                          <statement name="DO0"><block type="setMorphFactor" id="m_b5_1"><field name="TARGET_NAME">Bay_5</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                          <statement name="ELSE"><block type="setMorphFactor" id="m_b5_0"><field name="TARGET_NAME">Bay_5</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                          <next>
+                            <block type="controls_ifelse" id="if_bay6">
+                              <value name="IF0"><block type="logic_compare" id="cmp_b6"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gb6"><field name="VAR" id="var_baysCount">baysCount</field></block></value><value name="B"><block type="math_number" id="mb6"><field name="NUM">6</field></block></value></block></value>
+                              <statement name="DO0"><block type="setMorphFactor" id="m_b6_1"><field name="TARGET_NAME">Bay_6</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                              <statement name="ELSE"><block type="setMorphFactor" id="m_b6_0"><field name="TARGET_NAME">Bay_6</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                              <next>
+                                <block type="procedures_callnoreturn" id="sync_preset_after_bay">
+                                  <mutation name="applyPreset"><arg name="presetId"></arg></mutation>
+                                  <value name="ARG0"><block type="variables_get" id="get_cp_1"><field name="VAR" id="var_curPreset">curPreset</field></block></value>
+                                  <next>
+                                    <block type="procedures_callnoreturn" id="sync_styling_after_bay">
+                                      <mutation name="applyStyling"><arg name="stylingState"></arg></mutation>
+                                      <value name="ARG0"><block type="variables_get" id="get_cs_1"><field name="VAR" id="var_curStyling">curStyling</field></block></value>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyLevels(levelsCount) -->
+    <block type="procedures_defnoreturn" id="proc_applyLevels" x="520" y="340">
+      <mutation><arg name="levelsCount" varid="var_levelsCount"></arg></mutation>
+      <field name="NAME">applyLevels</field>
+      <comment pinned="false" h="80" w="280">Drives Level_4..Level_7 shape keys on Modular_Shelving.</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_levels">
+          <field name="VAR" id="var_curLevels">curLevels</field>
+          <value name="VALUE"><block type="variables_get" id="get_lc_0"><field name="VAR" id="var_levelsCount">levelsCount</field></block></value>
+          <next>
+            <block type="controls_ifelse" id="if_lvl4">
+              <value name="IF0"><block type="logic_compare" id="cmp_l4"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gl4"><field name="VAR" id="var_levelsCount">levelsCount</field></block></value><value name="B"><block type="math_number" id="ml4"><field name="NUM">4</field></block></value></block></value>
+              <statement name="DO0"><block type="setMorphFactor" id="m_l4_1"><field name="TARGET_NAME">Level_4</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+              <statement name="ELSE"><block type="setMorphFactor" id="m_l4_0"><field name="TARGET_NAME">Level_4</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+              <next>
+                <block type="controls_ifelse" id="if_lvl5">
+                  <value name="IF0"><block type="logic_compare" id="cmp_l5"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gl5"><field name="VAR" id="var_levelsCount">levelsCount</field></block></value><value name="B"><block type="math_number" id="ml5"><field name="NUM">5</field></block></value></block></value>
+                  <statement name="DO0"><block type="setMorphFactor" id="m_l5_1"><field name="TARGET_NAME">Level_5</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                  <statement name="ELSE"><block type="setMorphFactor" id="m_l5_0"><field name="TARGET_NAME">Level_5</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                  <next>
+                    <block type="controls_ifelse" id="if_lvl6">
+                      <value name="IF0"><block type="logic_compare" id="cmp_l6"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gl6"><field name="VAR" id="var_levelsCount">levelsCount</field></block></value><value name="B"><block type="math_number" id="ml6"><field name="NUM">6</field></block></value></block></value>
+                      <statement name="DO0"><block type="setMorphFactor" id="m_l6_1"><field name="TARGET_NAME">Level_6</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                      <statement name="ELSE"><block type="setMorphFactor" id="m_l6_0"><field name="TARGET_NAME">Level_6</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                      <next>
+                        <block type="controls_ifelse" id="if_lvl7">
+                          <value name="IF0"><block type="logic_compare" id="cmp_l7"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="gl7"><field name="VAR" id="var_levelsCount">levelsCount</field></block></value><value name="B"><block type="math_number" id="ml7"><field name="NUM">7</field></block></value></block></value>
+                          <statement name="DO0"><block type="setMorphFactor" id="m_l7_1"><field name="TARGET_NAME">Level_7</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value></block></statement>
+                          <statement name="ELSE"><block type="setMorphFactor" id="m_l7_0"><field name="TARGET_NAME">Level_7</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value></block></statement>
+                          <next>
+                            <block type="procedures_callnoreturn" id="sync_styling_after_lvl">
+                              <mutation name="applyStyling"><arg name="stylingState"></arg></mutation>
+                              <value name="ARG0"><block type="variables_get" id="get_cs_2"><field name="VAR" id="var_curStyling">curStyling</field></block></value>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyPreset(presetId) -->
+    <block type="procedures_defnoreturn" id="proc_applyPreset" x="30" y="960">
+      <mutation><arg name="presetId" varid="var_presetId"></arg></mutation>
+      <field name="NAME">applyPreset</field>
+      <comment pinned="false" h="80" w="280">Shows/hides front cabinet modules per preset. Swap object names here if you replace meshes.</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_preset">
+          <field name="VAR" id="var_curPreset">curPreset</field>
+          <value name="VALUE"><block type="variables_get" id="get_pi_0"><field name="VAR" id="var_presetId">presetId</field></block></value>
+          <next>
+            <block type="hide" id="hide_doors_carc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Carcass</field></shadow></value>
+              <next><block type="hide" id="hide_door_l"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                <next><block type="hide" id="hide_door_r"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value>
+                  <next><block type="hide" id="hide_drw_carc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers_Carcass</field></shadow></value>
+                    <next><block type="hide" id="hide_drw"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value>
+                      <next><block type="hide" id="hide_desk_carc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Carcass</field></shadow></value>
+                        <next><block type="hide" id="hide_desk_flap"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value>
+                          <next>
+                            <block type="controls_if" id="if_preset_doors">
+                              <value name="IF0"><block type="logic_operation" id="or_doors"><field name="OP">OR</field>
+                                <value name="A"><block type="logic_compare" id="c_mix"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_p1"><field name="VAR" id="var_presetId">presetId</field></block></value><value name="B"><block type="text" id="t_m1"><field name="TEXT">mixed</field></block></value></block></value>
+                                <value name="B"><block type="logic_compare" id="c_sto"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_p2"><field name="VAR" id="var_presetId">presetId</field></block></value><value name="B"><block type="text" id="t_s1"><field name="TEXT">storage</field></block></value></block></value>
+                              </block></value>
+                              <statement name="DO0">
+                                <block type="show" id="sh_dc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Carcass</field></shadow></value>
+                                  <next><block type="show" id="sh_dl"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                                    <next><block type="show" id="sh_dr"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value></block></next>
+                                  </block></next>
+                                </block>
+                              </statement>
+                              <next>
+                                <block type="controls_if" id="if_preset_drawers">
+                                  <value name="IF0"><block type="logic_operation" id="and_drw"><field name="OP">AND</field>
+                                    <value name="A"><block type="logic_compare" id="c_bays_3"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="g_cb3"><field name="VAR" id="var_curBays">curBays</field></block></value><value name="B"><block type="math_number" id="n_3_drw"><field name="NUM">3</field></block></value></block></value>
+                                    <value name="B"><block type="logic_operation" id="or_drw"><field name="OP">OR</field>
+                                      <value name="A"><block type="logic_compare" id="c_m2"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_p3"><field name="VAR" id="var_presetId">presetId</field></block></value><value name="B"><block type="text" id="t_m2"><field name="TEXT">mixed</field></block></value></block></value>
+                                      <value name="B"><block type="logic_compare" id="c_ho1"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_p4"><field name="VAR" id="var_presetId">presetId</field></block></value><value name="B"><block type="text" id="t_ho1"><field name="TEXT">home_office</field></block></value></block></value>
+                                    </block></value>
+                                  </block></value>
+                                  <statement name="DO0">
+                                    <block type="show" id="sh_drwc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers_Carcass</field></shadow></value>
+                                      <next><block type="show" id="sh_drw"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value></block></next>
+                                    </block>
+                                  </statement>
+                                  <next>
+                                    <block type="controls_if" id="if_preset_desk">
+                                      <value name="IF0"><block type="logic_operation" id="and_desk"><field name="OP">AND</field>
+                                        <value name="A"><block type="logic_compare" id="c_bays_2"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="g_cb2"><field name="VAR" id="var_curBays">curBays</field></block></value><value name="B"><block type="math_number" id="n_2_dsk"><field name="NUM">2</field></block></value></block></value>
+                                        <value name="B"><block type="logic_compare" id="c_ho2"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_p5"><field name="VAR" id="var_presetId">presetId</field></block></value><value name="B"><block type="text" id="t_ho2"><field name="TEXT">home_office</field></block></value></block></value>
+                                      </block></value>
+                                      <statement name="DO0">
+                                        <block type="show" id="sh_dskc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Carcass</field></shadow></value>
+                                          <next><block type="show" id="sh_dskf"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value></block></next>
+                                        </block>
+                                      </statement>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block></next>
+                      </block></next>
+                    </block></next>
+                  </block></next>
+                </block></next>
+              </block></next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyFrontsOpen(frontState) -->
+    <block type="procedures_defnoreturn" id="proc_applyFrontsOpen" x="520" y="960">
+      <mutation><arg name="frontState" varid="var_frontState"></arg></mutation>
+      <field name="NAME">applyFrontsOpen</field>
+      <comment pinned="false" h="80" w="280">Opens/closes Bay1 doors, Bay3 drawers shape key, and Bay2 desk flap.</comment>
+      <statement name="STACK">
+        <block type="controls_ifelse" id="if_open_fronts">
+          <value name="IF0"><block type="logic_compare" id="cmp_open"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_fs"><field name="VAR" id="var_frontState">frontState</field></block></value><value name="B"><block type="text" id="t_open"><field name="TEXT">open</field></block></value></block></value>
+          <statement name="DO0">
+            <block type="setMorphFactor" id="m_drw_1"><field name="TARGET_NAME">Open_Drawers</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+              <next>
+                <block type="setObjTransform" id="rot_dl_open"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                  <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                  <value name="X"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                  <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                  <value name="Z"><shadow type="math_number"><field name="NUM">-95</field></shadow></value>
+                  <next>
+                    <block type="setObjTransform" id="rot_dr_open"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                      <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value>
+                      <value name="X"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                      <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                      <value name="Z"><shadow type="math_number"><field name="NUM">95</field></shadow></value>
+                      <next>
+                        <block type="setObjTransform" id="rot_df_open"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                          <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value>
+                          <value name="X"><shadow type="math_number"><field name="NUM">-90</field></shadow></value>
+                          <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                          <value name="Z"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+          <statement name="ELSE">
+            <block type="setMorphFactor" id="m_drw_0"><field name="TARGET_NAME">Open_Drawers</field><value name="OBJ_NAME"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value><value name="FACTOR"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+              <next>
+                <block type="setObjTransform" id="rot_dl_cls"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                  <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                  <value name="X"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                  <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                  <value name="Z"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                  <next>
+                    <block type="setObjTransform" id="rot_dr_cls"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                      <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value>
+                      <value name="X"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                      <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                      <value name="Z"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                      <next>
+                        <block type="setObjTransform" id="rot_df_cls"><field name="MODE">rotation</field><field name="OFFSET">FALSE</field>
+                          <value name="TARGETOBJ"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value>
+                          <value name="X"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                          <value name="Y"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                          <value name="Z"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyStyling(stylingState) -->
+    <block type="procedures_defnoreturn" id="proc_applyStyling" x="30" y="1560">
+      <mutation><arg name="stylingState" varid="var_stylingState"></arg></mutation>
+      <field name="NAME">applyStyling</field>
+      <comment pinned="false" h="80" w="280">Shows/hides decorative styling objects respecting current bay and level counts.</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_styling">
+          <field name="VAR" id="var_curStyling">curStyling</field>
+          <value name="VALUE"><block type="variables_get" id="get_st_0"><field name="VAR" id="var_stylingState">stylingState</field></block></value>
+          <next>
+            <block type="hide" id="h_pl"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Planter</field></shadow></value>
+              <next><block type="hide" id="h_ps"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Planter_Soil</field></shadow></value>
+                <next><block type="hide" id="h_sp"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_SnakePlant</field></shadow></value>
+                  <next><block type="hide" id="h_bk"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Books</field></shadow></value>
+                    <next><block type="hide" id="h_vc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Cream</field></shadow></value>
+                      <next><block type="hide" id="h_vt"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Terra</field></shadow></value>
+                        <next><block type="hide" id="h_bc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Bowl_Cream</field></shadow></value>
+                          <next><block type="hide" id="h_vd"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Dark</field></shadow></value>
+                            <next>
+                              <block type="controls_if" id="if_show_styling">
+                                <value name="IF0"><block type="logic_compare" id="cmp_st"><field name="OP">EQ</field><value name="A"><block type="variables_get" id="g_st1"><field name="VAR" id="var_stylingState">stylingState</field></block></value><value name="B"><block type="text" id="t_st1"><field name="TEXT">show</field></block></value></block></value>
+                                <statement name="DO0">
+                                  <block type="show" id="s_pl"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Planter</field></shadow></value>
+                                    <next><block type="show" id="s_ps"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Planter_Soil</field></shadow></value>
+                                      <next><block type="show" id="s_sp"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_SnakePlant</field></shadow></value>
+                                        <next>
+                                          <block type="controls_if" id="if_st_b2">
+                                            <value name="IF0"><block type="logic_compare" id="c_sb2"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="g_sb2"><field name="VAR" id="var_curBays">curBays</field></block></value><value name="B"><block type="math_number" id="m_sb2"><field name="NUM">2</field></block></value></block></value>
+                                            <statement name="DO0">
+                                              <block type="show" id="s_bk"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Books</field></shadow></value>
+                                                <next><block type="show" id="s_vc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Cream</field></shadow></value></block></next>
+                                              </block>
+                                            </statement>
+                                            <next>
+                                              <block type="controls_if" id="if_st_b3">
+                                                <value name="IF0"><block type="logic_compare" id="c_sb3"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="g_sb3"><field name="VAR" id="var_curBays">curBays</field></block></value><value name="B"><block type="math_number" id="m_sb3"><field name="NUM">3</field></block></value></block></value>
+                                                <statement name="DO0">
+                                                  <block type="show" id="s_vt"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Terra</field></shadow></value>
+                                                    <next><block type="show" id="s_bc"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Bowl_Cream</field></shadow></value></block></next>
+                                                  </block>
+                                                </statement>
+                                                <next>
+                                                  <block type="controls_if" id="if_st_l5">
+                                                    <value name="IF0"><block type="logic_compare" id="c_sl5"><field name="OP">GTE</field><value name="A"><block type="variables_get" id="g_sl5"><field name="VAR" id="var_curLevels">curLevels</field></block></value><value name="B"><block type="math_number" id="m_sl5"><field name="NUM">5</field></block></value></block></value>
+                                                    <statement name="DO0">
+                                                      <block type="show" id="s_vd"><value name="VALUE"><shadow type="objectList"><field name="FIELDNAME">Styling_Vase_Dark</field></shadow></value></block>
+                                                    </statement>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block></next>
+                                    </block></next>
+                                  </block>
+                                </statement>
+                              </block>
+                            </next>
+                          </block></next>
+                        </block></next>
+                      </block></next>
+                    </block></next>
+                  </block></next>
+                </block></next>
+              </block></next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: resetView() -->
+    <block type="procedures_defnoreturn" id="proc_resetView" x="520" y="1560">
+      <field name="NAME">resetView</field>
+      <comment pinned="false" h="70" w="280">Smoothly resets the camera to the hero framing.</comment>
+      <statement name="STACK">
+        <block type="tweenCameraExt" id="tween_reset">
+          <field name="MOVEMENT_TYPE">SPHERICAL</field>
+          <value name="POSITION"><shadow type="objectList"><field name="FIELDNAME">Camera_Reset_Pos</field></shadow></value>
+          <value name="LOOKAT"><shadow type="objectList"><field name="FIELDNAME">Camera_Reset_Target</field></shadow></value>
+          <value name="DURATION"><shadow type="math_number"><field name="NUM">0.8</field></shadow></value>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyShelfMaterial(shelfMatName) -->
+    <block type="procedures_defnoreturn" id="proc_applyShelfMaterial" x="30" y="2180">
+      <mutation><arg name="shelfMatName" varid="var_shelfMatName"></arg></mutation>
+      <field name="NAME">applyShelfMaterial</field>
+      <comment pinned="false" h="80" w="320">Assigns selected material to wooden slot (index 1) across all shelving and module parts.</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_shelf_mat">
+          <field name="VAR" id="var_curShelfMat">curShelfMat</field>
+          <value name="VALUE"><block type="variables_get" id="get_sm_0"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+          <next>
+            <block type="assignMaterial" id="am_sh_1"><mutation useMaterialIndex="true"></mutation>
+              <value name="VALUE2"><block type="variables_get" id="gsm_1"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+              <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value>
+              <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+              <next>
+                <block type="assignMaterial" id="am_sh_2"><mutation useMaterialIndex="true"></mutation>
+                  <value name="VALUE2"><block type="variables_get" id="gsm_2"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                  <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Carcass</field></shadow></value>
+                  <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                  <next>
+                    <block type="assignMaterial" id="am_sh_3"><mutation useMaterialIndex="true"></mutation>
+                      <value name="VALUE2"><block type="variables_get" id="gsm_3"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                      <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                      <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                      <next>
+                        <block type="assignMaterial" id="am_sh_4"><mutation useMaterialIndex="true"></mutation>
+                          <value name="VALUE2"><block type="variables_get" id="gsm_4"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                          <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value>
+                          <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                          <next>
+                            <block type="assignMaterial" id="am_sh_5"><mutation useMaterialIndex="true"></mutation>
+                              <value name="VALUE2"><block type="variables_get" id="gsm_5"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                              <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Carcass</field></shadow></value>
+                              <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                              <next>
+                                <block type="assignMaterial" id="am_sh_6"><mutation useMaterialIndex="true"></mutation>
+                                  <value name="VALUE2"><block type="variables_get" id="gsm_6"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                                  <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value>
+                                  <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                                  <next>
+                                    <block type="assignMaterial" id="am_sh_7"><mutation useMaterialIndex="true"></mutation>
+                                      <value name="VALUE2"><block type="variables_get" id="gsm_7"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                                      <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers_Carcass</field></shadow></value>
+                                      <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                                      <next>
+                                        <block type="assignMaterial" id="am_sh_8"><mutation useMaterialIndex="true"></mutation>
+                                          <value name="VALUE2"><block type="variables_get" id="gsm_8"><field name="VAR" id="var_shelfMatName">shelfMatName</field></block></value>
+                                          <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value>
+                                          <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyPoleMaterial(poleMatName) -->
+    <block type="procedures_defnoreturn" id="proc_applyPoleMaterial" x="520" y="2180">
+      <mutation><arg name="poleMatName" varid="var_poleMatName"></arg></mutation>
+      <field name="NAME">applyPoleMaterial</field>
+      <comment pinned="false" h="80" w="320">Assigns selected material to iron/pole slots (index 2 on shelving/doors/drawers, index 3 on desk flap).</comment>
+      <statement name="STACK">
+        <block type="variables_set" id="set_cur_pole_mat">
+          <field name="VAR" id="var_curPoleMat">curPoleMat</field>
+          <value name="VALUE"><block type="variables_get" id="get_pm_0"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+          <next>
+            <block type="assignMaterial" id="am_pl_1"><mutation useMaterialIndex="true"></mutation>
+              <value name="VALUE2"><block type="variables_get" id="gpm_1"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+              <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Modular_Shelving</field></shadow></value>
+              <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+              <next>
+                <block type="assignMaterial" id="am_pl_2"><mutation useMaterialIndex="true"></mutation>
+                  <value name="VALUE2"><block type="variables_get" id="gpm_2"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+                  <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Left</field></shadow></value>
+                  <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+                  <next>
+                    <block type="assignMaterial" id="am_pl_3"><mutation useMaterialIndex="true"></mutation>
+                      <value name="VALUE2"><block type="variables_get" id="gpm_3"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+                      <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay1_Door_Right</field></shadow></value>
+                      <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+                      <next>
+                        <block type="assignMaterial" id="am_pl_4"><mutation useMaterialIndex="true"></mutation>
+                          <value name="VALUE2"><block type="variables_get" id="gpm_4"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+                          <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay3_Drawers</field></shadow></value>
+                          <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+                          <next>
+                            <block type="assignMaterial" id="am_pl_5"><mutation useMaterialIndex="true"></mutation>
+                              <value name="VALUE2"><block type="variables_get" id="gpm_5"><field name="VAR" id="var_poleMatName">poleMatName</field></block></value>
+                              <value name="VALUE1"><shadow type="objectList"><field name="FIELDNAME">Bay2_Desk_Flap</field></shadow></value>
+                              <value name="MATERIAL_INDEX"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+  </tab>
+  <editorsettings viewport-x="750" viewport-y="28" viewport-w="512" viewport-h="338" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

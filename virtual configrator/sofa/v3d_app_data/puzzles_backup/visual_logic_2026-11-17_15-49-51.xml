@@ -1,0 +1,2558 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="false" scrollx="80.05419921875011" scrolly="-530" scale="1">
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/loadConfiguratorData" id="@7=QH59H%#qGmP/=e=m1" x="170" y="530">
+      <value name="CATEGORIES_CSV">
+        <block type="text" id="D,Dm)3yegtxC9O(+(l|q">
+          <field name="TEXT">configurator-ui/categories.csv</field>
+        </block>
+      </value>
+      <value name="OPTIONS_CSV">
+        <block type="text" id="*=BLXdbu8:7#h;H2dl_c">
+          <field name="TEXT">configurator-ui/options.csv</field>
+        </block>
+      </value>
+      <value name="SETTINGS_CSV">
+        <block type="text" id="J=3hD)o2[Yi3Om}:QYRa">
+          <field name="TEXT">configurator-ui/settings.csv</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="ReusableConfiguratorUI/buildConfiguratorUI" id="h(~d~eKn1Rq#1_]SR=@%">
+          <value name="CSS_PATH">
+            <block type="text" id=":WYl~8%!%xJk^V_cB~4R">
+              <field name="TEXT">configurator-ui/configurator-ui.css</field>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="initSettings" id="@H[SO]VsQZvsu{+IcG*@" x="810" y="550">
+      <field name="LOAD_COMP_ASSETS">FALSE</field>
+      <field name="FULLSCREEN">TRUE</field>
+      <field name="BKG_TRANSPARENCY">TRUE</field>
+      <field name="PRESERVE_DRAW_BUF">FALSE</field>
+      <field name="FADE_ANNOTATIONS">TRUE</field>
+    </block>
+  </tab>
+  <tab name="Setting" type="CommonTab" active="true" scrollx="99.36749267578114" scrolly="192.34667968750003" scale="1">
+    <block xmlns="https://developers.google.com/blockly/xml" type="hide" id="q[#$Y[EF(G=p[;m#fir}" x="30" y="50">
+      <value name="VALUE">
+        <shadow type="objectList" id="E88l56mZ}@Thq?dUtq{G">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="allObjectList" id="frspz5cEi*Bo_^Un*z5x"></block>
+      </value>
+      <next>
+        <block type="show" id="%:1hL#{8LJ[LZgNtQcFr">
+          <value name="VALUE">
+            <shadow type="objectList" id="9`oDyxES}DnwJ4$]lPj9">
+              <field name="FIELDNAME">&lt;none&gt;</field>
+            </shadow>
+            <block type="lists_create_with" id="W/mOhZ|/#9m}Ws;W3Ss{">
+              <mutation items="8"></mutation>
+              <value name="ADD0">
+                <block type="objectList" id="p@2;{uw/O_zHUlcQSp{j">
+                  <field name="FIELDNAME">sofa_two_arms_standard</field>
+                </block>
+              </value>
+              <value name="ADD1">
+                <block type="objectList" id="xcWgiUE*9!~{GMu~e*g4">
+                  <field name="FIELDNAME">sofa_two_module_1</field>
+                </block>
+              </value>
+              <value name="ADD2">
+                <block type="objectList" id="ZkqZ_s/KN9A=r9]N.BgQ">
+                  <field name="FIELDNAME">sofa_two_module_2</field>
+                </block>
+              </value>
+              <value name="ADD3">
+                <block type="objectList" id="dLlRy5Rf@:`)^h@K7H2T">
+                  <field name="FIELDNAME">sofa_two_pillows</field>
+                </block>
+              </value>
+              <value name="ADD4">
+                <block type="objectList" id="W.ZO~/0g|5o3=TP!OFN9">
+                  <field name="FIELDNAME">sofa_two_frame</field>
+                </block>
+              </value>
+              <value name="ADD5">
+                <block type="objectList" id="1Jb==*W-HYQBh.x!.V`b">
+                  <field name="FIELDNAME">sofa_two_legs</field>
+                </block>
+              </value>
+              <value name="ADD6">
+                <block type="objectList" id="uQ6)Jsm18l}g5KAcYUQe">
+                  <field name="FIELDNAME">Floor</field>
+                </block>
+              </value>
+            </block>
+          </value>
+        </block>
+      </next>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="|rz(8~}?PR,%Ya=GKZ]|" x="190" y="350">
+      <value name="ACTION">
+        <block type="text" id="vd(GF^E2F2~(L/RLZ7yQ">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="[apY^[ET7{XEdb]m7RP^">
+          <value name="IF0">
+            <block type="logic_compare" id="GS#K[%;P!H)BBz;S.9oa">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="7WxO:/5b|F~i7O}UTF_/">
+                  <value name="FIELD">
+                    <block type="text" id="0O{L7LMETg.es^i)7.w_">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="$FVIr-ybnD_ZBq54(m5U">
+                  <field name="TEXT">shape</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="controls_if" id="C5/([]2QBalIvT4*gYr=">
+              <value name="IF0">
+                <block type="logic_compare" id="CHIM7gAeO?7iAFUg+cN4">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="vr/(dcj^bgASpPkbH:[(">
+                      <value name="FIELD">
+                        <block type="text" id="3MR+7DilZ6G7RB{=1r#u">
+                          <field name="TEXT">id</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="|e^bkj]aT};{zU*B[X!G">
+                      <field name="TEXT">two_seater</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="show" id="X+fj?~PF0FO@lqH2IO(f">
+                  <value name="VALUE">
+                    <shadow type="objectList" id="qWo7e-$ie2#[j8SwUYiX">
+                      <field name="FIELDNAME">sofa_two_arms_standard</field>
+                    </shadow>
+                  </value>
+                  <next>
+                    <block type="show" id="K;kW-nIPX0s/;.e$}RZl">
+                      <value name="VALUE">
+                        <shadow type="objectList" id="}+i2#wH1=:R;a0rKjY4b">
+                          <field name="FIELDNAME">sofa_two_module_1</field>
+                        </shadow>
+                      </value>
+                      <next>
+                        <block type="show" id="yYo{,l(%fS^?7DGHyZ%e">
+                          <value name="VALUE">
+                            <shadow type="objectList" id=");m*0I!6Xt7+47OJUW7b">
+                              <field name="FIELDNAME">sofa_two_module_2</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="show" id="s}y3~cwuq(d/svm2_c^9">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="{V|28HF9hrMk9G%c?mUb">
+                                  <field name="FIELDNAME">sofa_two_pillows</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="show" id="a{A)~|rLqOEap`#.M`};">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="h%8_[0|Z~TdTMRaPmdeC">
+                                      <field name="FIELDNAME">sofa_two_module_1</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="show" id="LL83:1rYbaqx|cZc~g[[">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="wvhWVGEDRO7I2hS01|JI">
+                                          <field name="FIELDNAME">sofa_two_frame</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="show" id="~NZn:;DY8HV)k}xZkzd7">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="L11AP}mcE.0(v;r_=D05">
+                                              <field name="FIELDNAME">sofa_two_legs</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="bnO]$0bG|=:@|{w2*5e%">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="rNnk[PKv*PF1#Rf=vh5.">
+                                                  <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id=".L$c%51N7}C20~z;FF^y">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="B9TBjZ~t_,Bfa4+vZ4xk">
+                                                      <field name="FIELDNAME">sofa_three_arms_wide</field>
+                                                    </shadow>
+                                                  </value>
+                                                  <next>
+                                                    <block type="hide" id="x~P2{?%e-iL~(0mx;qme">
+                                                      <value name="VALUE">
+                                                        <shadow type="objectList" id="uiGf|dY|+_B|XY0:Ke7=">
+                                                          <field name="FIELDNAME">sofa_three_arms_low</field>
+                                                        </shadow>
+                                                      </value>
+                                                      <next>
+                                                        <block type="hide" id="gjLq,:o2k34|I)[T#v/#">
+                                                          <value name="VALUE">
+                                                            <shadow type="objectList" id="s:PsyDLU)(uFjygE8NC,">
+                                                              <field name="FIELDNAME">sofa_three_module_1</field>
+                                                            </shadow>
+                                                          </value>
+                                                          <next>
+                                                            <block type="hide" id="QfpWXk.Y+E-]/?gxV6Lc">
+                                                              <value name="VALUE">
+                                                                <shadow type="objectList" id="H%cw^|il[GBNw=(jQ}cN">
+                                                                  <field name="FIELDNAME">sofa_three_module_2</field>
+                                                                </shadow>
+                                                              </value>
+                                                              <next>
+                                                                <block type="hide" id="USmA!Qnx9TzmGGnt3rg(">
+                                                                  <value name="VALUE">
+                                                                    <shadow type="objectList" id="uPq-2dnESJDv.:qZx8yq">
+                                                                      <field name="FIELDNAME">sofa_three_module_3</field>
+                                                                    </shadow>
+                                                                  </value>
+                                                                  <next>
+                                                                    <block type="hide" id="+Ya(Fiydmm}wRqW5ku}@">
+                                                                      <value name="VALUE">
+                                                                        <shadow type="objectList" id="gE)]fK`eHp=2qF4(R?6v">
+                                                                          <field name="FIELDNAME">sofa_three_pillows</field>
+                                                                        </shadow>
+                                                                      </value>
+                                                                      <next>
+                                                                        <block type="hide" id=";!SN-w3N.p?//~v`tKfB">
+                                                                          <value name="VALUE">
+                                                                            <shadow type="objectList" id="xxT/zE9MB;BPOP``s]1[">
+                                                                              <field name="FIELDNAME">sofa_three_frame</field>
+                                                                            </shadow>
+                                                                          </value>
+                                                                          <next>
+                                                                            <block type="hide" id="ykz3^BVQ^$6:!?]i?JW?">
+                                                                              <value name="VALUE">
+                                                                                <shadow type="objectList" id="ZvSBQG6k3?mW!a$-(VyC">
+                                                                                  <field name="FIELDNAME">sofa_three_legs</field>
+                                                                                </shadow>
+                                                                              </value>
+                                                                              <next>
+                                                                                <block type="hide" id="21)~lPyhGdPxp5X$1:S9">
+                                                                                  <value name="VALUE">
+                                                                                    <shadow type="objectList" id="*Y1!f.w1k:ioU_znzIw|">
+                                                                                      <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                                                                    </shadow>
+                                                                                  </value>
+                                                                                  <next>
+                                                                                    <block type="hide" id="q2w!u}]k(uS9vN!0J#JI">
+                                                                                      <value name="VALUE">
+                                                                                        <shadow type="objectList" id="|!6?{O[p|5bWUL]lku(f">
+                                                                                          <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                                                                        </shadow>
+                                                                                      </value>
+                                                                                      <next>
+                                                                                        <block type="hide" id="|1:taEaNrP[9yetGJI5Y">
+                                                                                          <value name="VALUE">
+                                                                                            <shadow type="objectList" id="D(0pICO]U^G@U|k:*@DV">
+                                                                                              <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+                                                                                            </shadow>
+                                                                                          </value>
+                                                                                          <next>
+                                                                                            <block type="hide" id="WrQQ]K]q9125a3}ex-T:">
+                                                                                              <value name="VALUE">
+                                                                                                <shadow type="objectList" id="1flSWgQw3w{?GR{EV`.Z">
+                                                                                                  <field name="FIELDNAME">sofa_corner_module_1.001</field>
+                                                                                                </shadow>
+                                                                                              </value>
+                                                                                              <next>
+                                                                                                <block type="hide" id="NeVzM?7bq$Y,VWlE2Ap^">
+                                                                                                  <value name="VALUE">
+                                                                                                    <shadow type="objectList" id="K5x}9P;(H$QTtO@i7+9_">
+                                                                                                      <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                                                                                    </shadow>
+                                                                                                  </value>
+                                                                                                  <next>
+                                                                                                    <block type="hide" id="-;DqC)deUXw}Mf^6R^}d">
+                                                                                                      <value name="VALUE">
+                                                                                                        <shadow type="objectList" id="]oE=]O?lV3|Mer9k@,2~">
+                                                                                                          <field name="FIELDNAME">sofa_corner_module_3.002</field>
+                                                                                                        </shadow>
+                                                                                                      </value>
+                                                                                                      <next>
+                                                                                                        <block type="hide" id="IcLsO%kVFeh:I~BpBq8i">
+                                                                                                          <value name="VALUE">
+                                                                                                            <shadow type="objectList" id="Wr@;Aly9n?)nrF0EH,#e">
+                                                                                                              <field name="FIELDNAME">sofa_corner_pillows.001</field>
+                                                                                                            </shadow>
+                                                                                                          </value>
+                                                                                                          <next>
+                                                                                                            <block type="hide" id="kWteq+p,wv%_q[[mYo_,">
+                                                                                                              <value name="VALUE">
+                                                                                                                <shadow type="objectList" id="wlO2w(G8}JMA=khL{GYg">
+                                                                                                                  <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                                                                                </shadow>
+                                                                                                              </value>
+                                                                                                              <next>
+                                                                                                                <block type="hide" id="u??5,S~Lj(_Yl$k2}$Hx">
+                                                                                                                  <value name="VALUE">
+                                                                                                                    <shadow type="objectList" id="5~mJ_p3Jp9ont$E6Q/?y">
+                                                                                                                      <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                                                                                    </shadow>
+                                                                                                                  </value>
+                                                                                                                  <next>
+                                                                                                                    <block type="hide" id="T.FW3ICtn+7E-t~a,yOD">
+                                                                                                                      <value name="VALUE">
+                                                                                                                        <shadow type="objectList" id="zQV3h0QpEw@-Fygdrs)`">
+                                                                                                                          <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                                                                                        </shadow>
+                                                                                                                      </value>
+                                                                                                                      <next>
+                                                                                                                        <block type="hide" id="D@+Dq(A_k+[}iYwOv;+W">
+                                                                                                                          <value name="VALUE">
+                                                                                                                            <shadow type="objectList" id="uk=0M8~(.:ltTE7IRKUe">
+                                                                                                                              <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                                                                                                            </shadow>
+                                                                                                                          </value>
+                                                                                                                          <next>
+                                                                                                                            <block type="hide" id="_#K@XBO?Y9MsZ@617yX9">
+                                                                                                                              <value name="VALUE">
+                                                                                                                                <shadow type="objectList" id=";i#s/8rwM4^Ezs@Sa/CZ">
+                                                                                                                                  <field name="FIELDNAME">sofa_corner_frame.002</field>
+                                                                                                                                </shadow>
+                                                                                                                              </value>
+                                                                                                                              <next>
+                                                                                                                                <block type="hide" id=",0@:G~k98f/FaS_a/WYf">
+                                                                                                                                  <value name="VALUE">
+                                                                                                                                    <shadow type="objectList" id=":LCl%a*gl33%z+l9Wym#">
+                                                                                                                                      <field name="FIELDNAME">sofa_corner_legs.002</field>
+                                                                                                                                    </shadow>
+                                                                                                                                  </value>
+                                                                                                                                  <next>
+                                                                                                                                    <block type="hide" id="a#8d;vBfB0v9[z66@9!#">
+                                                                                                                                      <value name="VALUE">
+                                                                                                                                        <shadow type="objectList" id="iSn}WKhTGWfT}aF0T+w{">
+                                                                                                                                          <field name="FIELDNAME">sofa_corner_legs.001</field>
+                                                                                                                                        </shadow>
+                                                                                                                                      </value>
+                                                                                                                                      <next>
+                                                                                                                                        <block type="hide" id=")q$1{9H=z7%a$Oq9GC~_">
+                                                                                                                                          <value name="VALUE">
+                                                                                                                                            <shadow type="objectList" id="VFl8D7OYfw_-8^9sey6P">
+                                                                                                                                              <field name="FIELDNAME">sofa_three_legs</field>
+                                                                                                                                            </shadow>
+                                                                                                                                          </value>
+                                                                                                                                          <next>
+                                                                                                                                            <block type="hide" id="A^WSnf?n9bkwhesD,:O!">
+                                                                                                                                              <value name="VALUE">
+                                                                                                                                                <shadow type="objectList" id="q,!y_Uj`v@5Ihhy`%SQs">
+                                                                                                                                                  <field name="FIELDNAME">sofa_corner_module_3.003</field>
+                                                                                                                                                </shadow>
+                                                                                                                                              </value>
+                                                                                                                                              <next>
+                                                                                                                                                <block type="hide" id="W*+U6Vah?m$(Qyq;GHBm">
+                                                                                                                                                  <value name="VALUE">
+                                                                                                                                                    <shadow type="objectList" id="IO4gI{d@zO~_myd4WU`F">
+                                                                                                                                                      <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                                                                                                                                    </shadow>
+                                                                                                                                                  </value>
+                                                                                                                                                  <next>
+                                                                                                                                                    <block type="hide" id="]U$utAW^!:%xQ[A}rp:(">
+                                                                                                                                                      <value name="VALUE">
+                                                                                                                                                        <shadow type="objectList" id="p+%}(oz$bwW+^0YIo?t$">
+                                                                                                                                                          <field name="FIELDNAME">sofa_corner_module_1.001</field>
+                                                                                                                                                        </shadow>
+                                                                                                                                                      </value>
+                                                                                                                                                    </block>
+                                                                                                                                                  </next>
+                                                                                                                                                </block>
+                                                                                                                                              </next>
+                                                                                                                                            </block>
+                                                                                                                                          </next>
+                                                                                                                                        </block>
+                                                                                                                                      </next>
+                                                                                                                                    </block>
+                                                                                                                                  </next>
+                                                                                                                                </block>
+                                                                                                                              </next>
+                                                                                                                            </block>
+                                                                                                                          </next>
+                                                                                                                        </block>
+                                                                                                                      </next>
+                                                                                                                    </block>
+                                                                                                                  </next>
+                                                                                                                </block>
+                                                                                                              </next>
+                                                                                                            </block>
+                                                                                                          </next>
+                                                                                                        </block>
+                                                                                                      </next>
+                                                                                                    </block>
+                                                                                                  </next>
+                                                                                                </block>
+                                                                                              </next>
+                                                                                            </block>
+                                                                                          </next>
+                                                                                        </block>
+                                                                                      </next>
+                                                                                    </block>
+                                                                                  </next>
+                                                                                </block>
+                                                                              </next>
+                                                                            </block>
+                                                                          </next>
+                                                                        </block>
+                                                                      </next>
+                                                                    </block>
+                                                                  </next>
+                                                                </block>
+                                                              </next>
+                                                            </block>
+                                                          </next>
+                                                        </block>
+                                                      </next>
+                                                    </block>
+                                                  </next>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </statement>
+              <next>
+                <block type="controls_if" id="/z,pa*_;u0$/p%JW5s4i">
+                  <value name="IF0">
+                    <block type="logic_compare" id="@X`XdF`?|r;!j~e9~+3:">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="vwT,t,WX_pJuC3hDHKju">
+                          <value name="FIELD">
+                            <block type="text" id="tu.+srTjo7PddezIG.i*">
+                              <field name="TEXT">id</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="rT-59Qb|^Y8nnK-Sy!AG">
+                          <field name="TEXT">three_seater</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="show" id="R2hsPk`o879$Hye}1+5M">
+                      <value name="VALUE">
+                        <shadow type="objectList" id="oc}}{2zm+ZHaehq$FA)x">
+                          <field name="FIELDNAME">sofa_three_arms_standard</field>
+                        </shadow>
+                      </value>
+                      <next>
+                        <block type="show" id=".vVP)~[!?D*}rFgGY?+2">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="!P$*3SC9Cb?lLgh9Utkt">
+                              <field name="FIELDNAME">sofa_three_module_1</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="show" id="T6Wg:y=^,I(}D6*B|O0j">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="nxO|~)dE[a}]Y66=FZ,%">
+                                  <field name="FIELDNAME">sofa_three_module_2</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="show" id="@*I!B)GkICFK4wks?QZ,">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="[Hj?f8$Uz]kG)JBcse^I">
+                                      <field name="FIELDNAME">sofa_three_module_3</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="show" id="QW)XPQ@;PzFJl@}cL`P7">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="CGRtm7VsF.FMO?7YbeKd">
+                                          <field name="FIELDNAME">sofa_three_pillows</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="show" id="Ls`p*|mdw@sj%sy@ZLMS">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="Qc}u7ceK=AGcPC*ou@!Y">
+                                              <field name="FIELDNAME">sofa_three_frame</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="show" id="7A?aWe0cS+v?X?x7+#6f">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="~jp|$Eo|rd~nvA..%=Q=">
+                                                  <field name="FIELDNAME">sofa_three_legs</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id="`M?+Cqn~G2jCuT!3O!.c">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="dc5!AWa2o6=SCmCL`Oer">
+                                                      <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                                    </shadow>
+                                                  </value>
+                                                  <next>
+                                                    <block type="hide" id="c0;s4rhS/+W?HaE#+@q+">
+                                                      <value name="VALUE">
+                                                        <shadow type="objectList" id="Ib0K?_.ltuyk/+`-vYwM">
+                                                          <field name="FIELDNAME">sofa_two_arms_wide</field>
+                                                        </shadow>
+                                                      </value>
+                                                      <next>
+                                                        <block type="hide" id="G[t_zoNG1ez7K(s:l-t#">
+                                                          <value name="VALUE">
+                                                            <shadow type="objectList" id="@tN/kR+1IMei3Fl4#y2:">
+                                                              <field name="FIELDNAME">sofa_two_arms_low</field>
+                                                            </shadow>
+                                                          </value>
+                                                          <next>
+                                                            <block type="hide" id="=QBnEe.@PuWg1dgVlqki">
+                                                              <value name="VALUE">
+                                                                <shadow type="objectList" id="UhKl6Amt0/Q#bTFj`|p!">
+                                                                  <field name="FIELDNAME">sofa_two_module_1</field>
+                                                                </shadow>
+                                                              </value>
+                                                              <next>
+                                                                <block type="hide" id="zZD6^7QRcZ2,Fuc6?^v%">
+                                                                  <value name="VALUE">
+                                                                    <shadow type="objectList" id="2|7LOmOG9d0hO:E%S!3:">
+                                                                      <field name="FIELDNAME">sofa_two_module_2</field>
+                                                                    </shadow>
+                                                                  </value>
+                                                                  <next>
+                                                                    <block type="hide" id="*::@:jghs-5%v[9drU!-">
+                                                                      <value name="VALUE">
+                                                                        <shadow type="objectList" id="JSe(K]En@0DNIRf-@!@n">
+                                                                          <field name="FIELDNAME">sofa_two_pillows</field>
+                                                                        </shadow>
+                                                                      </value>
+                                                                      <next>
+                                                                        <block type="hide" id="tZm(0OR1Iv^2Ti.r4w5f">
+                                                                          <value name="VALUE">
+                                                                            <shadow type="objectList" id="[(;bEp{yA})1Y@Z=mX)d">
+                                                                              <field name="FIELDNAME">sofa_two_frame</field>
+                                                                            </shadow>
+                                                                          </value>
+                                                                          <next>
+                                                                            <block type="hide" id="X!_Xr:f5[1jo/3d@gx]K">
+                                                                              <value name="VALUE">
+                                                                                <shadow type="objectList" id="fF)abVGV_~ql7AZ[vlA!">
+                                                                                  <field name="FIELDNAME">sofa_two_legs</field>
+                                                                                </shadow>
+                                                                              </value>
+                                                                              <next>
+                                                                                <block type="hide" id="v;z5{v$yud%l^4=VM97b">
+                                                                                  <value name="VALUE">
+                                                                                    <shadow type="objectList" id="lcTdS^]j.v=2i+Z*$ueG">
+                                                                                      <field name="FIELDNAME">sofa_two_legs</field>
+                                                                                    </shadow>
+                                                                                  </value>
+                                                                                  <next>
+                                                                                    <block type="hide" id="BR%!53].YPBlm_+dOT]B">
+                                                                                      <value name="VALUE">
+                                                                                        <shadow type="objectList" id="|8TxY=1l$)G(7@NjdMFE">
+                                                                                          <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                                                                        </shadow>
+                                                                                      </value>
+                                                                                      <next>
+                                                                                        <block type="hide" id="L={Tlh{ZZr$m!izii5[H">
+                                                                                          <value name="VALUE">
+                                                                                            <shadow type="objectList" id="Vn*zJO:uiT6/G}YUZOvm">
+                                                                                              <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                                                                            </shadow>
+                                                                                          </value>
+                                                                                          <next>
+                                                                                            <block type="hide" id="fi_{,v[Ux5MUy6ODIWKL">
+                                                                                              <value name="VALUE">
+                                                                                                <shadow type="objectList" id="v))E^f0_Df/{Ic_Dqm3a">
+                                                                                                  <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+                                                                                                </shadow>
+                                                                                              </value>
+                                                                                              <next>
+                                                                                                <block type="hide" id=":|@f`$/xw~`=wZ?l#_o4">
+                                                                                                  <value name="VALUE">
+                                                                                                    <shadow type="objectList" id="]tMrplNpLhF4h96(}Qa-">
+                                                                                                      <field name="FIELDNAME">sofa_corner_module_1.001</field>
+                                                                                                    </shadow>
+                                                                                                  </value>
+                                                                                                  <next>
+                                                                                                    <block type="hide" id="G0%,X;hf4Di@3[k8)CiN">
+                                                                                                      <value name="VALUE">
+                                                                                                        <shadow type="objectList" id="|?#z=C6F)gFy_G.~epK!">
+                                                                                                          <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                                                                                        </shadow>
+                                                                                                      </value>
+                                                                                                      <next>
+                                                                                                        <block type="hide" id="86:TLC,dKw{nv(+9%*z^">
+                                                                                                          <value name="VALUE">
+                                                                                                            <shadow type="objectList" id="0`[iGmw-VQ87AGVdNwVl">
+                                                                                                              <field name="FIELDNAME">sofa_corner_module_3.002</field>
+                                                                                                            </shadow>
+                                                                                                          </value>
+                                                                                                          <next>
+                                                                                                            <block type="hide" id="9GfT{R!SC(*;E-fBL[I{">
+                                                                                                              <value name="VALUE">
+                                                                                                                <shadow type="objectList" id="TV}NExst?,+}^e(ehx==">
+                                                                                                                  <field name="FIELDNAME">sofa_corner_pillows.001</field>
+                                                                                                                </shadow>
+                                                                                                              </value>
+                                                                                                              <next>
+                                                                                                                <block type="hide" id="#!V{$Q82_7_3]lmFwy1H">
+                                                                                                                  <value name="VALUE">
+                                                                                                                    <shadow type="objectList" id="G8D)UBf^^E[8E]a`Z?;7">
+                                                                                                                      <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                                                                                    </shadow>
+                                                                                                                  </value>
+                                                                                                                  <next>
+                                                                                                                    <block type="hide" id="PnC|`{nP/^K0{NpIL|Y7">
+                                                                                                                      <value name="VALUE">
+                                                                                                                        <shadow type="objectList" id="9IaV90`IWHT^2bcQNsUU">
+                                                                                                                          <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                                                                                        </shadow>
+                                                                                                                      </value>
+                                                                                                                      <next>
+                                                                                                                        <block type="hide" id="S5P)tNOSdfiYL$}mDN0_">
+                                                                                                                          <value name="VALUE">
+                                                                                                                            <shadow type="objectList" id="%Hkk%|,5Cw:)r|D`|Kf]">
+                                                                                                                              <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                                                                                                            </shadow>
+                                                                                                                          </value>
+                                                                                                                          <next>
+                                                                                                                            <block type="hide" id="K)g5GAuORY!$)qK?jnde">
+                                                                                                                              <value name="VALUE">
+                                                                                                                                <shadow type="objectList" id="f2cXHlRk$7Mejx-3p[%a">
+                                                                                                                                  <field name="FIELDNAME">sofa_corner_legs.002</field>
+                                                                                                                                </shadow>
+                                                                                                                              </value>
+                                                                                                                              <next>
+                                                                                                                                <block type="hide" id="NvWJ+XmAEOPEt3Z3%Dxi">
+                                                                                                                                  <value name="VALUE">
+                                                                                                                                    <shadow type="objectList" id="$dZlm8*Uf]V|RYv{XRT0">
+                                                                                                                                      <field name="FIELDNAME">sofa_corner_frame.002</field>
+                                                                                                                                    </shadow>
+                                                                                                                                  </value>
+                                                                                                                                </block>
+                                                                                                                              </next>
+                                                                                                                            </block>
+                                                                                                                          </next>
+                                                                                                                        </block>
+                                                                                                                      </next>
+                                                                                                                    </block>
+                                                                                                                  </next>
+                                                                                                                </block>
+                                                                                                              </next>
+                                                                                                            </block>
+                                                                                                          </next>
+                                                                                                        </block>
+                                                                                                      </next>
+                                                                                                    </block>
+                                                                                                  </next>
+                                                                                                </block>
+                                                                                              </next>
+                                                                                            </block>
+                                                                                          </next>
+                                                                                        </block>
+                                                                                      </next>
+                                                                                    </block>
+                                                                                  </next>
+                                                                                </block>
+                                                                              </next>
+                                                                            </block>
+                                                                          </next>
+                                                                        </block>
+                                                                      </next>
+                                                                    </block>
+                                                                  </next>
+                                                                </block>
+                                                              </next>
+                                                            </block>
+                                                          </next>
+                                                        </block>
+                                                      </next>
+                                                    </block>
+                                                  </next>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="F4K{)E!IrG`SUY`ZXc$t">
+                      <value name="IF0">
+                        <block type="logic_compare" id="O?jdfBJ/pVfJe[O*a*fS">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="f@$pM1PI),T0(Z}V3zi:">
+                              <value name="FIELD">
+                                <block type="text" id="]6i,q$JjXb.dXmzT9wRT">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="e1b7k~.A]=TCT~_Ey3rb">
+                              <field name="TEXT">corner</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="show" id="C}S{[y;?Rb]5f^8a^Mv/">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="VAWD,7C!Grfd6yjptEn{">
+                              <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="show" id="f+fe]{S7f-7j[s_TBuXS">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="xGD2d~MFr5D1Ot^oRk=5">
+                                  <field name="FIELDNAME">sofa_corner_module_1.001</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="show" id="*C*,r)wErk`xK=8%eH)-">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="}|=f+`AhW2H@-Zms4n3f">
+                                      <field name="FIELDNAME">sofa_corner_module_2.001</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="show" id="HbVTP6ZwcAFSiz7m-vHh">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="Jk2(/Nb-(S{A^LFkIogg">
+                                          <field name="FIELDNAME">sofa_corner_module_3.002</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="show" id="[|+YhdHsB:P@M0Si9*^R">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="0UN{/jH-PN87|=G4$-yv">
+                                              <field name="FIELDNAME">sofa_corner_module_3.003</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="show" id="4?T_pxl_!$~+%H6QrSO+">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="0n~nM=(1ma!FF5dBKIK#">
+                                                  <field name="FIELDNAME">sofa_corner_pillows.001</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="show" id="d}FiWt-r`#~J$6UJr~A#">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="z*?hilP)[S(wYH|hb5r?">
+                                                      <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                                    </shadow>
+                                                  </value>
+                                                  <next>
+                                                    <block type="show" id=";r4g7FJM*Syn2mMqjf((">
+                                                      <value name="VALUE">
+                                                        <shadow type="objectList" id="VRufS%V5KuPMMOU*EIsI">
+                                                          <field name="FIELDNAME">sofa_corner_frame.002</field>
+                                                        </shadow>
+                                                      </value>
+                                                      <next>
+                                                        <block type="show" id="PQFJ6tpU:Y:e|vW.4dC;">
+                                                          <value name="VALUE">
+                                                            <shadow type="objectList" id="qE+).-h/2Xd*oQ5U(;TM">
+                                                              <field name="FIELDNAME">sofa_corner_legs.002</field>
+                                                            </shadow>
+                                                          </value>
+                                                          <next>
+                                                            <block type="show" id="S-2!ShR+`rMt!iHfVrq{">
+                                                              <value name="VALUE">
+                                                                <shadow type="objectList" id="i;Lh;}Gj9@MVAVLy*#0+">
+                                                                  <field name="FIELDNAME">sofa_corner_legs.001</field>
+                                                                </shadow>
+                                                              </value>
+                                                              <next>
+                                                                <block type="hide" id="kVV*6QIYJfUP]x!rPD6T">
+                                                                  <value name="VALUE">
+                                                                    <shadow type="objectList" id=".jYf:gQZ0/4RwdsRihy`">
+                                                                      <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                                                    </shadow>
+                                                                  </value>
+                                                                  <next>
+                                                                    <block type="hide" id="E40C94#U#Xt2+.*-[=+!">
+                                                                      <value name="VALUE">
+                                                                        <shadow type="objectList" id="7gI.$5tq]`idLX@N/W;~">
+                                                                          <field name="FIELDNAME">sofa_two_arms_wide</field>
+                                                                        </shadow>
+                                                                      </value>
+                                                                      <next>
+                                                                        <block type="hide" id="I}X=.?CV=$5ZPqQu.JMw">
+                                                                          <value name="VALUE">
+                                                                            <shadow type="objectList" id=")hrhQ;=sSY0|@Jb)FM,i">
+                                                                              <field name="FIELDNAME">sofa_two_arms_low</field>
+                                                                            </shadow>
+                                                                          </value>
+                                                                          <next>
+                                                                            <block type="hide" id="(arZP^dfDmP]D]JVrd8V">
+                                                                              <value name="VALUE">
+                                                                                <shadow type="objectList" id="cqUd$^`A2]H,?aJ5t4_.">
+                                                                                  <field name="FIELDNAME">sofa_two_module_1</field>
+                                                                                </shadow>
+                                                                              </value>
+                                                                              <next>
+                                                                                <block type="hide" id="]{FsD[vob66o1%Rx2_n;">
+                                                                                  <value name="VALUE">
+                                                                                    <shadow type="objectList" id="Sft5I6kmLXCu*}8tKdJi">
+                                                                                      <field name="FIELDNAME">sofa_two_module_2</field>
+                                                                                    </shadow>
+                                                                                  </value>
+                                                                                  <next>
+                                                                                    <block type="hide" id="*tU|:uHU~QH0,R}bIoQZ">
+                                                                                      <value name="VALUE">
+                                                                                        <shadow type="objectList" id="$:qyYfTF~P4gG36!0uQI">
+                                                                                          <field name="FIELDNAME">sofa_two_pillows</field>
+                                                                                        </shadow>
+                                                                                      </value>
+                                                                                      <next>
+                                                                                        <block type="hide" id="=5Eg7aS0me7+`j4+IWXb">
+                                                                                          <value name="VALUE">
+                                                                                            <shadow type="objectList" id="D0pFtf1:e1Dc4CPqBM-f">
+                                                                                              <field name="FIELDNAME">sofa_two_frame</field>
+                                                                                            </shadow>
+                                                                                          </value>
+                                                                                          <next>
+                                                                                            <block type="hide" id="(9X;=cx8K-CEF[U_lblL">
+                                                                                              <value name="VALUE">
+                                                                                                <shadow type="objectList" id="Hh0h$D2w=kfL]]-+9/#t">
+                                                                                                  <field name="FIELDNAME">sofa_two_legs</field>
+                                                                                                </shadow>
+                                                                                              </value>
+                                                                                              <next>
+                                                                                                <block type="hide" id="qTNHT#~BfiHr4F]MGp2V">
+                                                                                                  <value name="VALUE">
+                                                                                                    <shadow type="objectList" id="#NjP`4jS{|KzSo.]@2F[">
+                                                                                                      <field name="FIELDNAME">sofa_two_legs</field>
+                                                                                                    </shadow>
+                                                                                                  </value>
+                                                                                                  <next>
+                                                                                                    <block type="hide" id="Hek2;.MQ;zfRcE`ySD2n">
+                                                                                                      <value name="VALUE">
+                                                                                                        <shadow type="objectList" id="8cOxadu(4QU3vb=/W-c+">
+                                                                                                          <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                                                                                        </shadow>
+                                                                                                      </value>
+                                                                                                      <next>
+                                                                                                        <block type="hide" id="./xVHo~Uv#.kqm~/]|;.">
+                                                                                                          <value name="VALUE">
+                                                                                                            <shadow type="objectList" id="0+PHszG)rjOc8HvgpTd/">
+                                                                                                              <field name="FIELDNAME">sofa_three_arms_wide</field>
+                                                                                                            </shadow>
+                                                                                                          </value>
+                                                                                                          <next>
+                                                                                                            <block type="hide" id="V!|8w02jqT0TkuO{.epY">
+                                                                                                              <value name="VALUE">
+                                                                                                                <shadow type="objectList" id="n7MGvIxKLkxY{D{xlmSB">
+                                                                                                                  <field name="FIELDNAME">sofa_three_arms_low</field>
+                                                                                                                </shadow>
+                                                                                                              </value>
+                                                                                                              <next>
+                                                                                                                <block type="hide" id="d|:=Ba/I,)(i@AC8$H|h">
+                                                                                                                  <value name="VALUE">
+                                                                                                                    <shadow type="objectList" id="xO}ns^!#Bb7wb6=xfoc7">
+                                                                                                                      <field name="FIELDNAME">sofa_three_module_1</field>
+                                                                                                                    </shadow>
+                                                                                                                  </value>
+                                                                                                                  <next>
+                                                                                                                    <block type="hide" id="}..OL-)2[:f:8H#I6Ep:">
+                                                                                                                      <value name="VALUE">
+                                                                                                                        <shadow type="objectList" id="OJOW.?-ED{G/=FbR[J#x">
+                                                                                                                          <field name="FIELDNAME">sofa_three_module_2</field>
+                                                                                                                        </shadow>
+                                                                                                                      </value>
+                                                                                                                      <next>
+                                                                                                                        <block type="hide" id="CbcF8qo;C-c|Q8@r2-N9">
+                                                                                                                          <value name="VALUE">
+                                                                                                                            <shadow type="objectList" id="uIbcu.bf_Z`4o:$Zp/IL">
+                                                                                                                              <field name="FIELDNAME">sofa_three_module_3</field>
+                                                                                                                            </shadow>
+                                                                                                                          </value>
+                                                                                                                          <next>
+                                                                                                                            <block type="hide" id="V3V:2dNGu1JN3/SDW?6J">
+                                                                                                                              <value name="VALUE">
+                                                                                                                                <shadow type="objectList" id="=jo61U:2@/2uAT5pZsyu">
+                                                                                                                                  <field name="FIELDNAME">sofa_three_pillows</field>
+                                                                                                                                </shadow>
+                                                                                                                              </value>
+                                                                                                                              <next>
+                                                                                                                                <block type="hide" id="y~HJ3@=!JsmWldKJItsC">
+                                                                                                                                  <value name="VALUE">
+                                                                                                                                    <shadow type="objectList" id="H3#ed9ZN,_ohs7+)JDa*">
+                                                                                                                                      <field name="FIELDNAME">sofa_three_frame</field>
+                                                                                                                                    </shadow>
+                                                                                                                                  </value>
+                                                                                                                                  <next>
+                                                                                                                                    <block type="hide" id="wAK9p8z49%!~1Qpjydb/">
+                                                                                                                                      <value name="VALUE">
+                                                                                                                                        <shadow type="objectList" id="d}Lq!~_Ks`*2}S2)a9-z">
+                                                                                                                                          <field name="FIELDNAME">sofa_three_legs</field>
+                                                                                                                                        </shadow>
+                                                                                                                                      </value>
+                                                                                                                                    </block>
+                                                                                                                                  </next>
+                                                                                                                                </block>
+                                                                                                                              </next>
+                                                                                                                            </block>
+                                                                                                                          </next>
+                                                                                                                        </block>
+                                                                                                                      </next>
+                                                                                                                    </block>
+                                                                                                                  </next>
+                                                                                                                </block>
+                                                                                                              </next>
+                                                                                                            </block>
+                                                                                                          </next>
+                                                                                                        </block>
+                                                                                                      </next>
+                                                                                                    </block>
+                                                                                                  </next>
+                                                                                                </block>
+                                                                                              </next>
+                                                                                            </block>
+                                                                                          </next>
+                                                                                        </block>
+                                                                                      </next>
+                                                                                    </block>
+                                                                                  </next>
+                                                                                </block>
+                                                                              </next>
+                                                                            </block>
+                                                                          </next>
+                                                                        </block>
+                                                                      </next>
+                                                                    </block>
+                                                                  </next>
+                                                                </block>
+                                                              </next>
+                                                            </block>
+                                                          </next>
+                                                        </block>
+                                                      </next>
+                                                    </block>
+                                                  </next>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </statement>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="6f8[ek$+S326~Qq`v+Kg" x="990" y="310">
+      <value name="ACTION">
+        <block type="text" id="cxh]=m){86.Ei;*_[[OE">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="?U.%,~h[ATo[fN#lZER$">
+          <value name="IF0">
+            <block type="logic_compare" id="dcSJvVmsr[@[bLeRNNYW">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fSxv(_pyIqdQyYfJf/EZ">
+                  <value name="FIELD">
+                    <block type="text" id="~F%8g7e)#RrWA5|/@Ac0">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="awsz(^55v4YBw{c6q:L7">
+                  <field name="TEXT">arms</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="controls_if" id="=GBs1mk5-iin2D,KyWq?">
+              <value name="IF0">
+                <block type="logic_compare" id="Me.wg!V/H+|=)#k3g@@@">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="h5~[InOPRTez#UxJ)Lzn">
+                      <value name="FIELD">
+                        <block type="text" id="16d+#HuYTYb,~p+|Ug31">
+                          <field name="TEXT">id</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="?=BA=/Kb~Kpf(?zZf0]k">
+                      <field name="TEXT">standard</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="controls_if" id="ea`q8[W93H:Ib4U8jff^">
+                  <mutation else="1"></mutation>
+                  <value name="IF0">
+                    <block type="isObjectVisible" id="11sDMgzM~aw5rm%WR/c5">
+                      <value name="VALUE">
+                        <shadow type="objectList" id="5KYY9=~JYr)!ZLY^p~Nq">
+                          <field name="FIELDNAME">sofa_two_frame</field>
+                        </shadow>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="show" id="(Qbe_=lHpT%Qz!_wA3-b">
+                      <value name="VALUE">
+                        <shadow type="objectList" id="(DX.(28kxM6Y}4,FY}A9">
+                          <field name="FIELDNAME">sofa_two_arms_standard</field>
+                        </shadow>
+                      </value>
+                      <next>
+                        <block type="hide" id="Rs.LIq2|U,{{a]5wNERj">
+                          <value name="VALUE">
+                            <shadow type="objectList" id=",qfvbY+M}NWD2Ac@8oi$">
+                              <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="hide" id="J9]i}Qu@bwNIUy%HK^L|">
+                              <value name="VALUE">
+                                <shadow type="objectList" id=",~p.ltp(F_)BeRBtCTj~">
+                                  <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id="OtoLYuP2n89*i!DH?fQc">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id=";ho@Z|UR7wswIrT)mC79">
+                                      <field name="FIELDNAME">sofa_two_arms_low</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="qlnZ6Zk@DxpISBh.1_6j">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="lV%pr^TlFVMsFz*)KFmS">
+                                          <field name="FIELDNAME">sofa_two_arms_wide</field>
+                                        </shadow>
+                                      </value>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </statement>
+                  <statement name="ELSE">
+                    <block type="controls_if" id="D+J$i3U.:O)L|K,Cs/i5">
+                      <mutation else="1"></mutation>
+                      <value name="IF0">
+                        <block type="isObjectVisible" id="LZ@UXG``JkPrKAYoqc0g">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="Y}wJfA,av`bX|4r:O11]">
+                              <field name="FIELDNAME">sofa_three_frame</field>
+                            </shadow>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="show" id="^_#yR.}l8r#(+T(b;oLC">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="}u{/}5;+9#RH].cD#?qi">
+                              <field name="FIELDNAME">sofa_three_arms_standard</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="hide" id="~D[GaI=?z|+3L3B:uvkk">
+                              <value name="VALUE">
+                                <shadow type="objectList" id=":EvFbDi]zT`Qe?=/o|dR">
+                                  <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id="FtQH{_Op%WRn1EH,}yLo">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="`*}$qJ;JRb=r9J/4jcSq">
+                                      <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="~BIGcgSf4D0F%VS2E}ww">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="{wrLXXIC^Hvr]c{vJid;">
+                                          <field name="FIELDNAME">sofa_three_arms_low</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="|c)ZSGRTljZyz3xW3fZ?">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="?ZH3v1{`@s`)xL%_renI">
+                                              <field name="FIELDNAME">sofa_three_arms_wide</field>
+                                            </shadow>
+                                          </value>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </statement>
+                      <statement name="ELSE">
+                        <block type="controls_if" id="7f8qYT;vOJ8R;vJ6Yd)0">
+                          <value name="IF0">
+                            <block type="isObjectVisible" id=",gWE^35uwclWZVoi9H,l">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="b=`Ap=C!lj2Yf)u=n801">
+                                  <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                </shadow>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="show" id="n8A0DOa59WNi]|~ZJvRg">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="QG:[!%bMQ90U?gK^,K_.">
+                                  <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id="Dl1T*a=D0;-BarC)0T,}">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="tLa^z~!IU(r;**}//@z/">
+                                      <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="L8^R^3tl+OS*i9S7Kv!@">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="N*OX0uQAoMnP|{%QFW3j">
+                                          <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="K!^E)tx7Vs!;*VM9-h@6">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="yK8AokF7wWdxV9c}dG=k">
+                                              <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="EQ;6JrAXDC`c=3]D4|1n">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="=p~#sC;?ijxB?odvF=`}">
+                                                  <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                                </shadow>
+                                              </value>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </statement>
+                        </block>
+                      </statement>
+                    </block>
+                  </statement>
+                </block>
+              </statement>
+              <next>
+                <block type="controls_if" id="~|%_K@/.-);Bvl8=hG0M">
+                  <value name="IF0">
+                    <block type="logic_compare" id="UYTaaQEPP6[e=+.]B55e">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="FO=Hx?`.1Za0D553|S.[">
+                          <value name="FIELD">
+                            <block type="text" id="g+[x,j|+bo,*r3dW)}7y">
+                              <field name="TEXT">id</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="ALXX[nmszDSG#]8uxPJd">
+                          <field name="TEXT">low</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="controls_if" id="[``jzO_s!UNTr,(#*8g*">
+                      <mutation else="1"></mutation>
+                      <value name="IF0">
+                        <block type="isObjectVisible" id="M(5d~jA7F@ak-FK3sG.F">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="E@Gg9uuFM#_aRw:~oYRH">
+                              <field name="FIELDNAME">sofa_two_frame</field>
+                            </shadow>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="show" id=".[)M|=|hPPOkcYwH$}%U">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="7!_y^b4AazY*,a!ogOb[">
+                              <field name="FIELDNAME">sofa_two_arms_low</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="hide" id="t;5ZtpC~R:U!mx{cqeb:">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="hs2x=tw}TVf;jQi!36a#">
+                                  <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id="P}tK,d_6KVgg]`n6D#)]">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="I64O2|ceK]{d!sl:*-WC">
+                                      <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="ak9G7UTv(S!T}T)MD8[e">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="`+=NrIQMN=.M~H#jmOwo">
+                                          <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="WiFW/@]|~([EMiC*L+Nc">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="**5vJd*UpVT[/DPTO#4H">
+                                              <field name="FIELDNAME">sofa_two_arms_wide</field>
+                                            </shadow>
+                                          </value>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </statement>
+                      <statement name="ELSE">
+                        <block type="controls_if" id="kq_t)nAXKEiERdX-w6Xz">
+                          <mutation else="1"></mutation>
+                          <value name="IF0">
+                            <block type="isObjectVisible" id="vO6=9pV5q=nU66+xDDsx">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="bK+2TM{fj[Dyh#cx_]_;">
+                                  <field name="FIELDNAME">sofa_three_frame</field>
+                                </shadow>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="show" id="vm*CiQ$ZN-C18cfUx@2z">
+                              <value name="VALUE">
+                                <shadow type="objectList" id=".*J{Uun84YNKsaaT;z0/">
+                                  <field name="FIELDNAME">sofa_three_arms_low</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id="1Xg`f(g07l=drW`)C},l">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="@/1*RWaVT#CYQ%IH{ZZU">
+                                      <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="9Fmlj.epJGC|i*I7_asl">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="6{FRYKOSQ=F2yd+qLt:r">
+                                          <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="F3w::y;3:tGfhx8eJ?jP">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="N+Sz5Cw5kn7Xx#-syS,[">
+                                              <field name="FIELDNAME">sofa_three_arms_wide</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="dMU+3qy3nG][Cln$8|LI">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="]Y{5lV$qmL`wYkon`~-M">
+                                                  <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id="pNR+r6XjnsK~L!*sB=Rw">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="tayk~VqBr9!*3+BN7{gm">
+                                                      <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                                    </shadow>
+                                                  </value>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </statement>
+                          <statement name="ELSE">
+                            <block type="controls_if" id="I?+sg7G)9ynT)4C-^%N@">
+                              <value name="IF0">
+                                <block type="isObjectVisible" id=")CVYeKJDZh,y7U,(GhnY">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="eNyulkvO|ks=t7=}c=eB">
+                                      <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                    </shadow>
+                                  </value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="show" id="$c??hcn;lFYzX.KZM*v4">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="L/ZA7p#loSs?[.@+f?LD">
+                                      <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="oG8:Fq$x?.s03,WM*^.Z">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="cAp$pY04azx}1?kRtXe=">
+                                          <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="jIAwLT_xw7N(iu8Y*d17">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="+mzBG}ZY`kimedio6|1l">
+                                              <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="XEL!LXkJvvfAt?M@=Hyr">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="yMYm=`!/N!EcT#NUSZm^">
+                                                  <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id="lD2MbkL;iO8A.4f1l;K9">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="7vsSJ%if4X6xiC0S5rHe">
+                                                      <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                                    </shadow>
+                                                  </value>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </statement>
+                            </block>
+                          </statement>
+                        </block>
+                      </statement>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="[k$^KY@IZsfjb`/w?D8P">
+                      <value name="IF0">
+                        <block type="logic_compare" id="Jlr3i[dT-6`@M}ck!M?}">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="GZFU.tz*ciq2N(t5t4w~">
+                              <value name="FIELD">
+                                <block type="text" id="a]4vNa3Yr.upEJz?3[ni">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="qzVnhd3DX(Wq]{zD7pV|">
+                              <field name="TEXT">wide</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="controls_if" id="HIdG$n6T_OSvoS$HD-FJ">
+                          <mutation else="1"></mutation>
+                          <value name="IF0">
+                            <block type="isObjectVisible" id="lU45*1^~c#;N7{%Xd?sN">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="_i5SdDDx04AMFHq7GV$b">
+                                  <field name="FIELDNAME">sofa_two_frame</field>
+                                </shadow>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="show" id="r|2(hp=YeIke/B~@P~WK">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="aeB}4BKWUKI/WT;lGD1-">
+                                  <field name="FIELDNAME">sofa_two_arms_wide</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="hide" id=";{N?,r/:)~S3}SA+dlos">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="Uu;Vw2;,d[/X4%eJyCDY">
+                                      <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="fQ})f.e4@4tY.0#SrpM0">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="?yuZeK!?i?Sf+x=WS[z7">
+                                          <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="q:36Q)Pp@Mf}ttLNDrI4">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="?]!vBe,7R]KK;D4wM_v%">
+                                              <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="lJ/GThSMsUXl|xWnD+z9">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="!q$.sVk^r%)E`09?$O9[">
+                                                  <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                                </shadow>
+                                              </value>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </statement>
+                          <statement name="ELSE">
+                            <block type="controls_if" id="8gq%;Q?TsqP5%%VS)DWs">
+                              <mutation else="1"></mutation>
+                              <value name="IF0">
+                                <block type="isObjectVisible" id="|aq_hbfN;/:1{y;1J8@=">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="hFlT@w}zwsHtZm(Js#XL">
+                                      <field name="FIELDNAME">sofa_three_frame</field>
+                                    </shadow>
+                                  </value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="show" id="v|y{{CBSjmF)t7I##SRa">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="s0AFa08P|]eY*xz]Z|PI">
+                                      <field name="FIELDNAME">sofa_three_arms_wide</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id=")=,h~x,5;_Fs`)x_c8r.">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="BoYX?[4j6+)|+~rzkBeW">
+                                          <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="X6AI9^EMW]Mz/l_E^`O.">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="0tpiQ74cM]-{hwU:kt)w">
+                                              <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="ee.bD*b[!-qyo[4ku~9d">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="V$ZC#u6yggwkcB=F0RbI">
+                                                  <field name="FIELDNAME">sofa_three_arms_low</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id="svd`+2IFtw.}VPN-b6%r">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="h^FO8d+JF/x6M^#|^!Br">
+                                                      <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                                    </shadow>
+                                                  </value>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </statement>
+                              <statement name="ELSE">
+                                <block type="controls_if" id="8-o=2cD~as{m4-F`LtI)">
+                                  <value name="IF0">
+                                    <block type="isObjectVisible" id="b!!YHn[SJbq(:hAZ{T81">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="KLbZ:N5{h0%?JkC;K`#%">
+                                          <field name="FIELDNAME">sofa_corner_frame.001</field>
+                                        </shadow>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block type="show" id="k5oJ.2ZtxN;7B0H$Ahyu">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="|+.~rezUnLSC|vY:@d|R">
+                                          <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+                                        </shadow>
+                                      </value>
+                                      <next>
+                                        <block type="hide" id="A@!IljW;6t.{8WbZ^s-d">
+                                          <value name="VALUE">
+                                            <shadow type="objectList" id="g?2pwp]H0!yiXKUxlaQl">
+                                              <field name="FIELDNAME">sofa_two_arms_standard</field>
+                                            </shadow>
+                                          </value>
+                                          <next>
+                                            <block type="hide" id="T3t]OMf+QpyVEJP7^bdT">
+                                              <value name="VALUE">
+                                                <shadow type="objectList" id="F+tPZ)G!oKjZ,kpEdYJ=">
+                                                  <field name="FIELDNAME">sofa_three_arms_standard</field>
+                                                </shadow>
+                                              </value>
+                                              <next>
+                                                <block type="hide" id="Yaz/$Nvl.00PFrNQD_%~">
+                                                  <value name="VALUE">
+                                                    <shadow type="objectList" id="_,ieSD-{*aF-l#q$z:Jj">
+                                                      <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+                                                    </shadow>
+                                                  </value>
+                                                  <next>
+                                                    <block type="hide" id="iO6w|jRSjEL+1(M_+EiJ">
+                                                      <value name="VALUE">
+                                                        <shadow type="objectList" id="4j!gz{DBUHzr.$BlirPK">
+                                                          <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+                                                        </shadow>
+                                                      </value>
+                                                    </block>
+                                                  </next>
+                                                </block>
+                                              </next>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </statement>
+                                </block>
+                              </statement>
+                            </block>
+                          </statement>
+                        </block>
+                      </statement>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+  </tab>
+  <tab name="Material" type="CommonTab" active="false" scrollx="283.28363037109375" scrolly="2440.702452978934" scale="0.9999999999999997">
+    <variables xmlns="https://developers.google.com/blockly/xml">
+      <variable id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</variable>
+      <variable id="Es^XuA#zDfey%(VLq5A}">All_Legs</variable>
+    </variables>
+    <block xmlns="https://developers.google.com/blockly/xml" type="variables_set" id="*=rtJ*~NC3Z=W-%T08,z" x="-1730" y="-2470">
+      <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+      <value name="VALUE">
+        <block type="lists_create_with" id="2E_1k_O@q-Y9j,%`pE!0">
+          <mutation items="26"></mutation>
+          <value name="ADD0">
+            <block type="objectList" id="%fW?uGauxOOt~ED_Ls.F">
+              <field name="FIELDNAME">sofa_two_arms_wide</field>
+            </block>
+          </value>
+          <value name="ADD1">
+            <block type="objectList" id="U#:c8A]=OS/!+m[Qv`^W">
+              <field name="FIELDNAME">sofa_two_module_1</field>
+            </block>
+          </value>
+          <value name="ADD2">
+            <block type="objectList" id="9-W0R1a#o_hOOv`8H-[B">
+              <field name="FIELDNAME">sofa_two_module_2</field>
+            </block>
+          </value>
+          <value name="ADD3">
+            <block type="objectList" id="rxccTOVc{)Ne_T!LY0.X">
+              <field name="FIELDNAME">sofa_two_pillows</field>
+            </block>
+          </value>
+          <value name="ADD4">
+            <block type="objectList" id="3BaelkubdQ5vXDGMPi@?">
+              <field name="FIELDNAME">sofa_two_frame</field>
+            </block>
+          </value>
+          <value name="ADD5">
+            <block type="objectList" id="6^C,v^n_%d{vM=d?,7/T">
+              <field name="FIELDNAME">sofa_two_arms_wide</field>
+            </block>
+          </value>
+          <value name="ADD6">
+            <block type="objectList" id="Lnj1fz,ZFgv]N{}iRIGS">
+              <field name="FIELDNAME">sofa_two_arms_standard</field>
+            </block>
+          </value>
+          <value name="ADD7">
+            <block type="objectList" id="O)5Y0GDS6NYZe;!tgB_+">
+              <field name="FIELDNAME">sofa_two_arms_low</field>
+            </block>
+          </value>
+          <value name="ADD8">
+            <block type="objectList" id="`cg*igvyz3`+F^!YPs(d">
+              <field name="FIELDNAME">sofa_three_module_1</field>
+            </block>
+          </value>
+          <value name="ADD9">
+            <block type="objectList" id="IfF)C^y~YY#kD0/GLIFL">
+              <field name="FIELDNAME">sofa_three_module_2</field>
+            </block>
+          </value>
+          <value name="ADD10">
+            <block type="objectList" id="0U5uSM}5sYWVRw)RteZ,">
+              <field name="FIELDNAME">sofa_three_module_3</field>
+            </block>
+          </value>
+          <value name="ADD11">
+            <block type="objectList" id=")9,x0h|1#{+X34^ocgXe">
+              <field name="FIELDNAME">sofa_three_pillows</field>
+            </block>
+          </value>
+          <value name="ADD12">
+            <block type="objectList" id="R!KGzfuUBN:GIj?,zE1q">
+              <field name="FIELDNAME">sofa_three_frame</field>
+            </block>
+          </value>
+          <value name="ADD13">
+            <block type="objectList" id="O4lcBD4zMr?(68XOsgr?">
+              <field name="FIELDNAME">sofa_three_arms_wide</field>
+            </block>
+          </value>
+          <value name="ADD14">
+            <block type="objectList" id="ZAs?h51DQ$(6c;/wB1Km">
+              <field name="FIELDNAME">sofa_three_arms_low</field>
+            </block>
+          </value>
+          <value name="ADD15">
+            <block type="objectList" id="(3yW.Z?9ZzCCgXo*0@un">
+              <field name="FIELDNAME">sofa_three_arms_standard</field>
+            </block>
+          </value>
+          <value name="ADD16">
+            <block type="objectList" id="-K_DDQi_Bbj@8aDJIg-h">
+              <field name="FIELDNAME">sofa_corner_module_1.001</field>
+            </block>
+          </value>
+          <value name="ADD17">
+            <block type="objectList" id="/d9^zrErt}Pl7vEIOe=b">
+              <field name="FIELDNAME">sofa_corner_module_2.001</field>
+            </block>
+          </value>
+          <value name="ADD18">
+            <block type="objectList" id="#x~2$/hJU,Q!L!ov_Yr]">
+              <field name="FIELDNAME">sofa_corner_module_3.002</field>
+            </block>
+          </value>
+          <value name="ADD19">
+            <block type="objectList" id="bUucbsxP0{!990FwyC!}">
+              <field name="FIELDNAME">sofa_corner_module_3.003</field>
+            </block>
+          </value>
+          <value name="ADD20">
+            <block type="objectList" id="9HN%zTesw)7*3zBCr}3H">
+              <field name="FIELDNAME">sofa_corner_pillows.001</field>
+            </block>
+          </value>
+          <value name="ADD21">
+            <block type="objectList" id="F[CFq%c5@68rN/R^Y;m8">
+              <field name="FIELDNAME">sofa_corner_frame.002</field>
+            </block>
+          </value>
+          <value name="ADD22">
+            <block type="objectList" id="e)D0b16!gho%oW2w7E({">
+              <field name="FIELDNAME">sofa_corner_frame.001</field>
+            </block>
+          </value>
+          <value name="ADD23">
+            <block type="objectList" id="ydf!@BgDOeGXK~nZB:$B">
+              <field name="FIELDNAME">sofa_corner_arms_wide.001</field>
+            </block>
+          </value>
+          <value name="ADD24">
+            <block type="objectList" id="@J(hZ]il4vd9-]2l%Cb#">
+              <field name="FIELDNAME">sofa_corner_arms_low.001</field>
+            </block>
+          </value>
+          <value name="ADD25">
+            <block type="objectList" id="lXY?Sd:%|vhZDrKBDcI}">
+              <field name="FIELDNAME">sofa_Corver_arms_standard.001</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="Y]h~UBe+=9ixa^1)s?|O" x="-1010" y="-2470">
+      <value name="ACTION">
+        <block type="text" id="!IXzxi#z8WiP|5C,]ooo">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="[Z`_[BR=CeX=*wx3LG0}">
+          <value name="IF0">
+            <block type="logic_compare" id="Z`-frV5fsBAs%/F*l=hl">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="~@f3|Ms^b]=|-#EKbIpV">
+                  <value name="FIELD">
+                    <block type="text" id="AXSIvsT1SV!HD,5mcm0:">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="~ALkEb~C6}vm2?um8+m=">
+                  <field name="TEXT">fabric</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="controls_if" id="G*W}yDEug1r^KL?=BGYl">
+              <value name="IF0">
+                <block type="logic_compare" id="eho5rne(XLW1HS3$vB|d">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="+tQ}pKv/RpgP}5@2Ukdk">
+                      <value name="FIELD">
+                        <block type="text" id="9T]gEtOtWx13VqPL6*z^">
+                          <field name="TEXT">id</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="gZtzvSWppUHIbPX1QeMZ">
+                      <field name="TEXT">sand_linen</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="assignMaterial" id="}tUGd]=hGbAciG^hpl(8">
+                  <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                  <value name="VALUE2">
+                    <shadow type="materialList" id="DEHgU*d#]E~i(]!Op!uk">
+                      <field name="FIELDNAME">Sand Linen</field>
+                    </shadow>
+                  </value>
+                  <value name="VALUE1">
+                    <shadow type="objectList" id="{p79Hl]]oXZ!GV.!3EbB">
+                      <field name="FIELDNAME">sofa_two_module_1</field>
+                    </shadow>
+                    <block type="variables_get" id="}l!)5#F{;F0JM|w^]+Wk">
+                      <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                    </block>
+                  </value>
+                </block>
+              </statement>
+              <next>
+                <block type="controls_if" id="Zey|)O-U=MzygVN|hU;y">
+                  <value name="IF0">
+                    <block type="logic_compare" id="%?Vig(;Uz2^?R,uL5@^8">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="-gNpzOJwH./%JMvw}MI:">
+                          <value name="FIELD">
+                            <block type="text" id="y~0aW[@Dr7R.1`ye$/0R">
+                              <field name="TEXT">id</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="0,|w@{~0M6Ca]zA@[x+W">
+                          <field name="TEXT">white_linen</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="assignMaterial" id="ULL8x1Qr?@ythucTgf7b">
+                      <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                      <value name="VALUE2">
+                        <shadow type="materialList" id="(H~i%:@L,5pqwLsG~M%`">
+                          <field name="FIELDNAME">White linen</field>
+                        </shadow>
+                      </value>
+                      <value name="VALUE1">
+                        <shadow type="objectList" id="tHBs:RsX$.47tf(x5$gr">
+                          <field name="FIELDNAME">sofa_two_module_1</field>
+                        </shadow>
+                        <block type="variables_get" id="a}xthWEx2@}5RqLq^CGF">
+                          <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                        </block>
+                      </value>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="#!zA_Jgle8vbaxDt:s)N">
+                      <value name="IF0">
+                        <block type="logic_compare" id="fmMp5W[JW|ZzfEy[3m3D">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="nUTl|A0^F{rw:k,zBIe/">
+                              <value name="FIELD">
+                                <block type="text" id="eI-M_uj9sBX7F?dLU%#?">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="S8%WX)M$L8.aOk(OCR/Q">
+                              <field name="TEXT">embroidered_brown_leaves</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="assignMaterial" id="Nd3wi29~}kor-ZCSg.OK">
+                          <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                          <value name="VALUE2">
+                            <shadow type="materialList" id="7UI]y/DCv;NO0_T.{Nv4">
+                              <field name="FIELDNAME">Embroidered Brown Leaves</field>
+                            </shadow>
+                          </value>
+                          <value name="VALUE1">
+                            <shadow type="objectList" id="Rh9*PJG~oQ#_JnZ$?7[W">
+                              <field name="FIELDNAME">sofa_two_module_1</field>
+                            </shadow>
+                            <block type="variables_get" id="*G^*Py+hZ/8y}J=W!,HF">
+                              <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                            </block>
+                          </value>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="p)PWVabA!w3yQH#Jeit)">
+                          <value name="IF0">
+                            <block type="logic_compare" id="^zH+XFidPPbhZV9${5w[">
+                              <field name="OP">EQ</field>
+                              <value name="A">
+                                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id=".G_/2p;K|xJJ}QI(?d1P">
+                                  <value name="FIELD">
+                                    <block type="text" id="{;a*Kd,gwwvD+1b13+$#">
+                                      <field name="TEXT">id</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <value name="B">
+                                <block type="text" id="H+)sdi-$j+8kL9I$)Q+1">
+                                  <field name="TEXT">linen_line_pattern</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="assignMaterial" id="BHP^g:CMQ^5g=s$$Ua@N">
+                              <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                              <value name="VALUE2">
+                                <shadow type="materialList" id="WQ|}TUI#(Itju0mO2c*-">
+                                  <field name="FIELDNAME">Linen Line Pattern</field>
+                                </shadow>
+                              </value>
+                              <value name="VALUE1">
+                                <shadow type="objectList" id="#`?nSfsv?:DXl{%_+n7p">
+                                  <field name="FIELDNAME">sofa_two_module_1</field>
+                                </shadow>
+                                <block type="variables_get" id="P/=L99ZjknG}h`V.CXRG">
+                                  <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                </block>
+                              </value>
+                            </block>
+                          </statement>
+                          <next>
+                            <block type="controls_if" id="Q*0Au6Cf%QHnc%[r*Q.V">
+                              <value name="IF0">
+                                <block type="logic_compare" id="RWz$N71U/m}kaJZl1vkA">
+                                  <field name="OP">EQ</field>
+                                  <value name="A">
+                                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="0bLpi[e[WE-9Yln@_ovq">
+                                      <value name="FIELD">
+                                        <block type="text" id="[B@%eYZApEDjMm0[hLDF">
+                                          <field name="TEXT">id</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <value name="B">
+                                    <block type="text" id="B)!F,dkRu9}$Ox*s7Z^i">
+                                      <field name="TEXT">pink_linen</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="assignMaterial" id="YFM4S:kVPIgXXh.W4Q|$">
+                                  <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                                  <value name="VALUE2">
+                                    <shadow type="materialList" id="0D:.fLzcJv09btHVV#H{">
+                                      <field name="FIELDNAME">Pink Linen </field>
+                                    </shadow>
+                                  </value>
+                                  <value name="VALUE1">
+                                    <shadow type="objectList" id="d]X;XsOJ?.m^Z+NX?`15">
+                                      <field name="FIELDNAME">sofa_two_module_1</field>
+                                    </shadow>
+                                    <block type="variables_get" id="q*J}x?QfAo)St)BB*|I#">
+                                      <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </statement>
+                              <next>
+                                <block type="controls_if" id="Sn)J03|B/MMK2e8Y1lSz">
+                                  <value name="IF0">
+                                    <block type="logic_compare" id="nzY$~oxYu.7zt:g{4QHQ">
+                                      <field name="OP">EQ</field>
+                                      <value name="A">
+                                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="^jVcE5BNP]d.@6OByE9?">
+                                          <value name="FIELD">
+                                            <block type="text" id="Hu^/I`In}x%aLv-~0TFy">
+                                              <field name="TEXT">id</field>
+                                            </block>
+                                          </value>
+                                        </block>
+                                      </value>
+                                      <value name="B">
+                                        <block type="text" id="IowCYvI@10;$CqX;_-Oj">
+                                          <field name="TEXT">linen_pattern</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block type="assignMaterial" id="38pI(BHK5:tv-uXf_/_`">
+                                      <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                                      <value name="VALUE2">
+                                        <shadow type="materialList" id="HM?L|u2uO`K3:;tFJODc">
+                                          <field name="FIELDNAME">Linen Pattern</field>
+                                        </shadow>
+                                      </value>
+                                      <value name="VALUE1">
+                                        <shadow type="objectList" id=";E+rNDIUW]fMm[N24=7@">
+                                          <field name="FIELDNAME">sofa_two_module_1</field>
+                                        </shadow>
+                                        <block type="variables_get" id="#@!|+on)C3J59uO!D1_7">
+                                          <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </statement>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="u9udpMgWAJpeV0lQ4Hr*" x="-210" y="-2470">
+      <value name="ACTION">
+        <block type="text" id="+|to1P{J~fvm3H3VjY/T">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="K!GWk|?Ui5rhg0z:Q@q{">
+          <value name="IF0">
+            <block type="logic_compare" id="JC..FB(=.8as$,Skb#Tx">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="mq?z%,Qu_z7T=?qb5;NY">
+                  <value name="FIELD">
+                    <block type="text" id="qG.)1|?$7ePqWnk*]NMY">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="TR9zW7H@1x=k+1Z~gm!x">
+                  <field name="TEXT">leather</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="controls_if" id="LlPV~_X!`V-~qdTqD517">
+              <value name="IF0">
+                <block type="logic_compare" id="[UM0pN:_K]yn{Q:49}l|">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="p,2SwR=QA%,A[JDz:f85">
+                      <value name="FIELD">
+                        <block type="text" id="8V):x|f%)tl$lUuo{(2^">
+                          <field name="TEXT">id</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="*e4|/x24~uiFwWIO(;3J">
+                      <field name="TEXT">brown_leather</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="assignMaterial" id="?_~%+UdlI+r=%+olb/}_">
+                  <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                  <value name="VALUE2">
+                    <shadow type="materialList" id="prZ-ETg`h1y4hM7sWY,H">
+                      <field name="FIELDNAME">Brown leather</field>
+                    </shadow>
+                  </value>
+                  <value name="VALUE1">
+                    <shadow type="objectList" id="{p79Hl]]oXZ!GV.!3EbB">
+                      <field name="FIELDNAME">sofa_two_module_1</field>
+                    </shadow>
+                    <block type="variables_get" id="LPb!l4ouY:7@`ZN;w{WJ">
+                      <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                    </block>
+                  </value>
+                </block>
+              </statement>
+              <next>
+                <block type="controls_if" id="amAsfz{yqF1-$J}M{U{r">
+                  <value name="IF0">
+                    <block type="logic_compare" id="NYx^Fun_/Q9[.:~j`fAd">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="^mRDVdq0%%}3X|.A23%H">
+                          <value name="FIELD">
+                            <block type="text" id="!`T~2WJ8FZrr$T#w1{9^">
+                              <field name="TEXT">id</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="CVoym$gKpcJ^jNT-KVzy">
+                          <field name="TEXT">black_leather</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="assignMaterial" id="=b}zkA1%86o.it4SD5X:">
+                      <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                      <value name="VALUE2">
+                        <shadow type="materialList" id="VRwA6cL$]u)f$q^;CC:m">
+                          <field name="FIELDNAME">Black leather</field>
+                        </shadow>
+                      </value>
+                      <value name="VALUE1">
+                        <shadow type="objectList" id="tHBs:RsX$.47tf(x5$gr">
+                          <field name="FIELDNAME">sofa_two_module_1</field>
+                        </shadow>
+                        <block type="variables_get" id="*U1`J7,`4zE?5Rmn063G">
+                          <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                        </block>
+                      </value>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="Z?.;BX(`W.2b68I=/LA7">
+                      <value name="IF0">
+                        <block type="logic_compare" id="ZFT)mmXMKkv@!)jsw=SU">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="(8d{nLnl]JGt2ftR^^%u">
+                              <value name="FIELD">
+                                <block type="text" id="^)nAsPwFdi%6f=UN`(*r">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="odiQyq-M]0q+qof2!=LP">
+                              <field name="TEXT">quilted_brown_leather</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="assignMaterial" id="(Z+LG^5!;:6nVOCQRzP_">
+                          <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                          <value name="VALUE2">
+                            <shadow type="materialList" id="q1[OCUtZxZ;o%Oo*nR{p">
+                              <field name="FIELDNAME">Quilted brown leather</field>
+                            </shadow>
+                          </value>
+                          <value name="VALUE1">
+                            <shadow type="objectList" id="Rh9*PJG~oQ#_JnZ$?7[W">
+                              <field name="FIELDNAME">sofa_two_module_1</field>
+                            </shadow>
+                            <block type="variables_get" id="yXC?0VHjZ_Xe1Y5OHtcX">
+                              <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                            </block>
+                          </value>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="ljJ]1EV|q8AaBf5Dp?L}">
+                          <value name="IF0">
+                            <block type="logic_compare" id="KEeMt@9V:3K9*._8x_#0">
+                              <field name="OP">EQ</field>
+                              <value name="A">
+                                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="KfZOEp^cv_C3zP)~CHO}">
+                                  <value name="FIELD">
+                                    <block type="text" id="Z[a_geZX5xi=?Fy/O|8}">
+                                      <field name="TEXT">id</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <value name="B">
+                                <block type="text" id="o[Rkwjh`}%%:ubDadNY1">
+                                  <field name="TEXT">stained_leather</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="assignMaterial" id=")kB8i-*;oY%|9P]m1a|!">
+                              <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                              <value name="VALUE2">
+                                <shadow type="materialList" id="cKRj9hItp~`}Lzz;e^n;">
+                                  <field name="FIELDNAME">Stained Leather</field>
+                                </shadow>
+                              </value>
+                              <value name="VALUE1">
+                                <shadow type="objectList" id="#`?nSfsv?:DXl{%_+n7p">
+                                  <field name="FIELDNAME">sofa_two_module_1</field>
+                                </shadow>
+                                <block type="variables_get" id="|CMF85/o%Mj8mq`%fcq5">
+                                  <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                </block>
+                              </value>
+                            </block>
+                          </statement>
+                          <next>
+                            <block type="controls_if" id=";{}*(N+59H4IrV)N3_D~">
+                              <value name="IF0">
+                                <block type="logic_compare" id="95=(Xb)=/RU^j99]G?4c">
+                                  <field name="OP">EQ</field>
+                                  <value name="A">
+                                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="gvHYnlPdiH`2}eDu6Cy]">
+                                      <value name="FIELD">
+                                        <block type="text" id="+mS?OAr0In;e@w%Qj!gS">
+                                          <field name="TEXT">id</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <value name="B">
+                                    <block type="text" id="esz3!dr295|mMCy|E:#0">
+                                      <field name="TEXT">dark_brown_crocodile_leather</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="assignMaterial" id="54LlW6*|Udrt(xor7HPY">
+                                  <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                                  <value name="VALUE2">
+                                    <shadow type="materialList" id="o5$~tG2lH|]74h+e)Cou">
+                                      <field name="FIELDNAME">Dark Brown Crocodile Leather</field>
+                                    </shadow>
+                                  </value>
+                                  <value name="VALUE1">
+                                    <shadow type="objectList" id="d]X;XsOJ?.m^Z+NX?`15">
+                                      <field name="FIELDNAME">sofa_two_module_1</field>
+                                    </shadow>
+                                    <block type="variables_get" id="+,1m45y;xrtU0n6%Nm-r">
+                                      <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </statement>
+                              <next>
+                                <block type="controls_if" id="o18~K5z;O,X]ylX_Llg`">
+                                  <value name="IF0">
+                                    <block type="logic_compare" id="%G%.tVX_j{+ka4S2B%2o">
+                                      <field name="OP">EQ</field>
+                                      <value name="A">
+                                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="Po%Fb6aQl=i;sKgq)M=R">
+                                          <value name="FIELD">
+                                            <block type="text" id="Ej1,L5?p_oQ3z]Jm#/tW">
+                                              <field name="TEXT">id</field>
+                                            </block>
+                                          </value>
+                                        </block>
+                                      </value>
+                                      <value name="B">
+                                        <block type="text" id="K.+AQ#f/Z)W$D-BQM.Z.">
+                                          <field name="TEXT">blue_leather</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block type="assignMaterial" id="p7anI#NoBbI;g37:hItq">
+                                      <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                                      <value name="VALUE2">
+                                        <shadow type="materialList" id="PayVfCcsy!/wb-6S?v9z">
+                                          <field name="FIELDNAME">Blue leather</field>
+                                        </shadow>
+                                      </value>
+                                      <value name="VALUE1">
+                                        <shadow type="objectList" id=";E+rNDIUW]fMm[N24=7@">
+                                          <field name="FIELDNAME">sofa_two_module_1</field>
+                                        </shadow>
+                                        <block type="variables_get" id=",=ywK^d|qw^)AyScF]+Z">
+                                          <field name="VAR" id="4DWg(8wRT5KDb2yjAS7d">All_Fabric_parts</field>
+                                        </block>
+                                      </value>
+                                    </block>
+                                  </statement>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="variables_set" id="J]/aPr=.d?^@bsCaRnX=" x="-1710" y="-1710">
+      <field name="VAR" id="Es^XuA#zDfey%(VLq5A}">All_Legs</field>
+      <value name="VALUE">
+        <block type="lists_create_with" id=";zP6CoqFLPLml@^uh4lQ">
+          <mutation items="4"></mutation>
+          <value name="ADD0">
+            <block type="objectList" id="Odv^CXPvC,BV(v7MJfl-">
+              <field name="FIELDNAME">sofa_two_legs</field>
+            </block>
+          </value>
+          <value name="ADD1">
+            <block type="objectList" id="ojqHlH)dq,m|]K+NU/T@">
+              <field name="FIELDNAME">sofa_three_legs</field>
+            </block>
+          </value>
+          <value name="ADD2">
+            <block type="objectList" id="#S^VV;+QWGyVE3;2?x?_">
+              <field name="FIELDNAME">sofa_corner_legs.001</field>
+            </block>
+          </value>
+          <value name="ADD3">
+            <block type="objectList" id="8s7SH}7n#-{RUv%yZ5=8">
+              <field name="FIELDNAME">sofa_corner_legs.002</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="_UiIPjPP{I2*|L+,Sb.|" x="-990" y="-1690">
+      <value name="ACTION">
+        <block type="text" id="l[W9_/LiQ8(!#gDbO;h*">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="clVoqbH.(:hJ%#ONyOM?">
+          <value name="IF0">
+            <block type="logic_compare" id="4(E=_}cm+2E$T/0BFq}#">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="k$Q@oog*G[e%gibNjja@">
+                  <value name="FIELD">
+                    <block type="text" id="7YdcibGWrkJ%6a@.+el.">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="BarKmYD7;or`a;/`7_]w">
+                  <field name="TEXT">leg_material</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="controls_if" id="xJCVVz(nkKy7_!oC4$Sw">
+              <value name="IF0">
+                <block type="logic_compare" id="`NsIx;){l=r$prIr:7PB">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="^?81HfoY?N}TJ}36H4;R">
+                      <value name="FIELD">
+                        <block type="text" id="03LB`ZF_lv=Q/z_H,|r_">
+                          <field name="TEXT">id</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="wN8ws6`OfO6]-H(97C7V">
+                      <field name="TEXT">oak_wood</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="assignMaterial" id="YzdZDKlQXSYeJS,rQ8pZ">
+                  <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                  <value name="VALUE2">
+                    <shadow type="materialList" id="ucnWGOTT!rKpjjf(+f|c">
+                      <field name="FIELDNAME">Oak Wood2</field>
+                    </shadow>
+                  </value>
+                  <value name="VALUE1">
+                    <shadow type="objectList" id="{p79Hl]]oXZ!GV.!3EbB">
+                      <field name="FIELDNAME">sofa_two_module_1</field>
+                    </shadow>
+                    <block type="variables_get" id="r$oi35~H~h#d.(=Q`}LW">
+                      <field name="VAR" id="Es^XuA#zDfey%(VLq5A}">All_Legs</field>
+                    </block>
+                  </value>
+                </block>
+              </statement>
+              <next>
+                <block type="controls_if" id="(rurhNGar|^}7bU4=vIz">
+                  <value name="IF0">
+                    <block type="logic_compare" id="B*DdrPycqg}5xxuuuxy@">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="4c_!=lWX~ruCCxs=-+sz">
+                          <value name="FIELD">
+                            <block type="text" id="FB8#RNv0QEJ03e=OEQJW">
+                              <field name="TEXT">id</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="89FzS}a(?#H@V1da*yTM">
+                          <field name="TEXT">brown_polished_oak_wood</field>
+                        </block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="assignMaterial" id="2[v!e0=lx%7z3^E0gCHv">
+                      <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                      <value name="VALUE2">
+                        <shadow type="materialList" id="J]hKFd]I43a2l6OYPFZ)">
+                          <field name="FIELDNAME">Brown Polished Oak Wood</field>
+                        </shadow>
+                      </value>
+                      <value name="VALUE1">
+                        <shadow type="objectList" id="tHBs:RsX$.47tf(x5$gr">
+                          <field name="FIELDNAME">sofa_two_module_1</field>
+                        </shadow>
+                        <block type="variables_get" id="Lb$nJ`Jlo_`XE|:5MnxW">
+                          <field name="VAR" id="Es^XuA#zDfey%(VLq5A}">All_Legs</field>
+                        </block>
+                      </value>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="[gU0Sq/U6dtqIJrvvyEk">
+                      <value name="IF0">
+                        <block type="logic_compare" id="LH-I?WtN|p@#?ZSs^NCt">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="JTAytDrI+ioM}*BQC3f}">
+                              <value name="FIELD">
+                                <block type="text" id="?;![zc|p7{~MSr{{,$Ww">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="~R6DFWRwvLwjjv]#Nu?h">
+                              <field name="TEXT">light_wood</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="assignMaterial" id="kF2d;W^lU;x0MG?lU[h[">
+                          <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                          <value name="VALUE2">
+                            <shadow type="materialList" id="dS1BO4c@zxDD5SDv|Q/6">
+                              <field name="FIELDNAME">Light Wood</field>
+                            </shadow>
+                          </value>
+                          <value name="VALUE1">
+                            <shadow type="objectList" id="Rh9*PJG~oQ#_JnZ$?7[W">
+                              <field name="FIELDNAME">sofa_two_module_1</field>
+                            </shadow>
+                            <block type="variables_get" id="YLx)0r)0(LCehQAjM)Us">
+                              <field name="VAR" id="Es^XuA#zDfey%(VLq5A}">All_Legs</field>
+                            </block>
+                          </value>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="ExuBRApI:l0(4!m1C=x#">
+                          <value name="IF0">
+                            <block type="logic_compare" id="cqpSU;eu_I#:$=KZ=|1)">
+                              <field name="OP">EQ</field>
+                              <value name="A">
+                                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="GNQ(*hF|:2WGk3]S,KWS">
+                                  <value name="FIELD">
+                                    <block type="text" id="Z6-DO(Jycz-}dJh^J3%T">
+                                      <field name="TEXT">id</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <value name="B">
+                                <block type="text" id="?=#.OM~%BO_JDmC^]8IN">
+                                  <field name="TEXT">black_wood</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="assignMaterial" id="^t_hC/xTa3_4u+)T!moj">
+                              <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+                              <value name="VALUE2">
+                                <shadow type="materialList" id="B3JC2e9+hZ@f((H(a(%n">
+                                  <field name="FIELDNAME">Black wood</field>
+                                </shadow>
+                              </value>
+                              <value name="VALUE1">
+                                <shadow type="objectList" id="#`?nSfsv?:DXl{%_+n7p">
+                                  <field name="FIELDNAME">sofa_two_module_1</field>
+                                </shadow>
+                                <block type="variables_get" id="`aUr[:.c$Fo|Y:?W}ngQ">
+                                  <field name="VAR" id="Es^XuA#zDfey%(VLq5A}">All_Legs</field>
+                                </block>
+                              </value>
+                            </block>
+                          </statement>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+  </tab>
+  <editorsettings viewport-x="1134" viewport-y="37" viewport-w="768" viewport-h="455.5" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

@@ -1,0 +1,8 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+part12,Part12,1,cards,Choose the area of the garment you want to customise.,Create your garment,./configurator_media/category_thumbnails/A.png,,,,,,
+pattern,Pattern,2,cards,Choose a material or pattern.,Create your garment,,,,,,,
+colour,Colour,3,swatches,Choose a colour.,Create your garment,,,,,,,
+image,Image,4,upload,Upload an image to apply to your configuration.,Create your garment,,image/*,,,,,
+dimensions,Dimensions,5,mixed,"Adjust garment dimensions (Length, Width, Height).",Customize dimensions,,,,,,,
+accent,Accent Color,6,colorpicker,Pick a custom RGB accent color.,Customize accent,,,,,,,#0f172a
+view,View Mode,7,bottom_options,Switch view mode (Close / Open).,View options,,,,,,,close

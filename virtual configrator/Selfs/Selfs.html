@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- __V3D_PUZZLES__ - enable Puzzles button in the App Manager -->
+<html lang="en">
+<head>
+  <title>Modular Shelving Configurator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive 3D modular shelving configurator powered by Verge3D, shape keys, Puzzles, and configurator-ui CSV builder data.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="media/favicon-48x48.png">
+  <link rel="manifest" href="media/manifest.json">
+  <meta name="theme-color" content="#090d16">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" type="text/css" href="Selfs.css">
+  <script src="v3d.js"></script>
+  <script src="Selfs.js"></script>
+</head>
+
+<body>
+  <noscript>Your browser does not support JavaScript, which is required to run this Verge3D 3D configurator.</noscript>
+
+  <header class="builder-header">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+      </svg>
+      <h1>Modular Shelving Configurator</h1>
+      <span class="badge">3D</span>
+    </div>
+
+    <div class="actions" role="toolbar" aria-label="Configurator view controls">
+      <div class="btn-group">
+        <button type="button" id="btn-toggle-rules" class="btn" aria-pressed="true">Show rules</button>
+        <button type="button" id="btn-toggle-bom" class="btn" aria-pressed="false">Parts list</button>
+        <button type="button" id="btn-toggle-variants" class="btn" aria-pressed="false">Variant count</button>
+      </div>
+      <div class="btn-group">
+        <button type="button" id="zoom-out-btn" class="btn" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" id="zoom-in-btn" class="btn" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" id="btn-reset-view" class="btn">Reset view</button>
+      </div>
+      <button type="button" id="fullscreen-button" class="btn" aria-label="Toggle fullscreen">Fullscreen</button>
+      <a href="configurator-ui/builder.html" class="btn btn-primary" title="Open Configurator UI Builder">UI Builder</a>
+    </div>
+  </header>
+
+  <main class="builder-shell">
+    <aside class="config-sidebar" aria-label="3D shelving controls">
+      <div class="col-header">
+        <div class="col-title">
+          Configuration
+          <span class="col-count" id="catCount">0</span>
+        </div>
+      </div>
+      <div id="dynamic-controls" class="col-list"></div>
+    </aside>
+
+    <section class="viewport-stage" aria-label="3D shelving preview">
+      <div id="v3d-container"></div>
+
+      <div id="overlay-layer" class="overlay-layer">
+        <div id="variant-pill" class="variant-pill" hidden>3 bays × 5 levels · Shape Keys</div>
+        <div id="rules-layer" class="rules-layer"></div>
+
+        <aside id="bom-card" class="bom-card" aria-label="Live parts list" hidden>
+          <header class="bom-header">
+            <h2 class="bom-title">Parts list</h2>
+            <p id="bom-summary" class="bom-summary"></p>
+          </header>
+          <div class="bom-body">
+            <table class="bom-table">
+              <thead class="visually-hidden">
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Quantity</th>
+                </tr>
+              </thead>
+              <tbody id="bom-rows"></tbody>
+            </table>
+          </div>
+          <footer id="bom-footer" class="bom-footer"></footer>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

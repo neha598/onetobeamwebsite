@@ -1,0 +1,85 @@
+/* __V3D_TEMPLATE__ - template-based file; delete this line to prevent this file from being updated */
+
+body {
+    margin: 0px;
+    overflow: hidden;
+    background: radial-gradient(circle at 45% 40%, #1e2533 0%, #111621 60%, #090c12 100%);
+}
+
+noscript {
+    display: block;
+    text-align: center;
+    padding-top: 100px;
+    font-size: 20px;
+}
+
+.v3d-container {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+}
+
+.fullscreen-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    background-size: 20px 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    display: none;
+    z-index: 1000;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fullscreen-button:hover {
+    background-color: rgba(255, 255, 255, 0.92);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -2px rgba(15, 23, 42, 0.15);
+}
+
+.fullscreen-open {
+    background-image: url('media/fullscreen_open.svg');
+}
+
+.fullscreen-close {
+    background-image: url('media/fullscreen_close.svg');
+}
+
+/* removes tap blinking on ios devices */
+* { -webkit-tap-highlight-color:rgba(0,0,0,0); }
+
+/* OneToBeam Preloader Override (Replaces Verge3D Default Logo) */
+.v3d-simple-preloader-background {
+    background-color: #0a0a0a !important;
+}
+.v3d-simple-preloader-container {
+    --v3d-preloader-img-width: 240px;
+    --v3d-preloader-img-height: 50px;
+    width: 240px !important;
+    height: auto !important;
+}
+.v3d-simple-preloader-logo {
+    width: var(--v3d-preloader-img-width) !important;
+    height: var(--v3d-preloader-img-height) !important;
+    background-image: url('media/onetobeam-logo.png') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    margin: 0 auto !important;
+}
+.v3d-simple-preloader-bar {
+    background: linear-gradient(90deg, #a88b48, #c6a55c) !important;
+    border-color: #c6a55c !important;
+    margin: 18px 0 0 0 !important;
+}

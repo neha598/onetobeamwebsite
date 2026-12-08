@@ -1,0 +1,8 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default,conditions
+sofa_style,Sofa Style,1,cards,,Customise,,,,,,,,
+shape,Shape,2,cards,,Customise,,,,,,,,
+cushion,Cushion,3,cards,,Customise,,,,,,,,
+arms,Arms,4,cards,,Customise,,,,,,,sofa_style=standard_2
+fabric,Fabric,5,cards,,Customise,,,,,,,,
+leather,Leather,6,cards,,Customise,,,,,,,,
+leg_material,Leg Material,7,cards,,Customise,,,,,,,,

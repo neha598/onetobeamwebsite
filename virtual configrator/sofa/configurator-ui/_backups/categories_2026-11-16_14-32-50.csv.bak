@@ -1,0 +1,7 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+shape,Shape,1,cards,,Customise,,,,,,,
+chaise_side,Chaise side,2,cards,,Customise,,,,,,,
+arms,Arms,3,cards,,Customise,,,,,,,
+fabric,Fabric,4,cards,,Customise,,,,,,,
+leather,Leather,5,cards,,Customise,,,,,,,
+leg_material,Leg Material,6,cards,,Customise,,,,,,,

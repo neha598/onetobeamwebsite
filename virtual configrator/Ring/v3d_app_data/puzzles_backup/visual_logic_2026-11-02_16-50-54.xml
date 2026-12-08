@@ -1,0 +1,226 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="true" scrollx="20" scrolly="0" scale="0.9">
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/loadConfiguratorData" id="@7=QH59H%#qGmP/=e=m1" x="170" y="230">
+      <value name="CATEGORIES_CSV">
+        <block type="text" id="D,Dm)3yegtxC9O(+(l|q">
+          <field name="TEXT">configurator-ui/categories.csv</field>
+        </block>
+      </value>
+      <value name="OPTIONS_CSV">
+        <block type="text" id="*=BLXdbu8:7#h;H2dl_c">
+          <field name="TEXT">configurator-ui/options.csv</field>
+        </block>
+      </value>
+      <value name="SETTINGS_CSV">
+        <block type="text" id="J=3hD)o2[Yi3Om}:QYRa">
+          <field name="TEXT">configurator-ui/settings.csv</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="ReusableConfiguratorUI/buildConfiguratorUI" id="h(~d~eKn1Rq#1_]SR=@%">
+          <value name="CSS_PATH">
+            <block type="text" id=":WYl~8%!%xJk^V_cB~4R">
+              <field name="TEXT">configurator-ui/configurator-ui.css</field>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+  </tab>
+  <tab name="New Tab" type="CommonTab" active="false" scrollx="183.09442600673322" scrolly="3.438026556407351" scale="0.8110332757028346">
+    <block xmlns="https://developers.google.com/blockly/xml" type="hide" id="q[#$Y[EF(G=p[;m#fir}" x="50" y="90">
+      <value name="VALUE">
+        <shadow type="objectList" id="E88l56mZ}@Thq?dUtq{G">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="allObjectList" id="frspz5cEi*Bo_^Un*z5x"></block>
+      </value>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="show" id="%:1hL#{8LJ[LZgNtQcFr" x="30" y="190">
+      <value name="VALUE">
+        <shadow type="objectList" id="9`oDyxES}DnwJ4$]lPj9">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="lists_create_with" id="W/mOhZ|/#9m}Ws;W3Ss{">
+          <mutation items="4"></mutation>
+          <value name="ADD0">
+            <block type="objectList" id="p@2;{uw/O_zHUlcQSp{j">
+              <field name="FIELDNAME">Ring</field>
+            </block>
+          </value>
+          <value name="ADD1">
+            <block type="objectList" id="xcWgiUE*9!~{GMu~e*g4">
+              <field name="FIELDNAME">Round_B</field>
+            </block>
+          </value>
+          <value name="ADD2">
+            <block type="objectList" id="ZkqZ_s/KN9A=r9]N.BgQ">
+              <field name="FIELDNAME">Round_D</field>
+            </block>
+          </value>
+        </block>
+      </value>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="|rz(8~}?PR,%Ya=GKZ]|" x="10" y="370">
+      <value name="ACTION">
+        <block type="text" id="vd(GF^E2F2~(L/RLZ7yQ">
+          <field name="TEXT"></field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="controls_if" id="[apY^[ET7{XEdb]m7RP^">
+          <value name="IF0">
+            <block type="logic_compare" id="GS#K[%;P!H)BBz;S.9oa">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="7WxO:/5b|F~i7O}UTF_/">
+                  <value name="FIELD">
+                    <block type="text" id="0O{L7LMETg.es^i)7.w_">
+                      <field name="TEXT">category</field>
+                    </block>
+                  </value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="$FVIr-ybnD_ZBq54(m5U">
+                  <field name="TEXT">diamond_shape</field>
+                </block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="lookAt" id="66}h{?~,cfH*jZZmR;nE">
+              <value name="LOOKAT">
+                <shadow type="objectList" id="MC5vn;8LwXd7T6G~P)k(">
+                  <field name="FIELDNAME">Ring</field>
+                </shadow>
+              </value>
+              <value name="DURATION">
+                <shadow type="math_number" id="$vlwsMig4m|v3FRhVfv%">
+                  <field name="NUM">1</field>
+                </shadow>
+              </value>
+              <next>
+                <block type="zoomCameraToObject" id="hAF)%@Td^SE{|b{)3^wA">
+                  <mutation xmlns="http://www.w3.org/1999/xhtml" whenfinishedslot="false"></mutation>
+                  <value name="OBJECT">
+                    <shadow type="objectList" id="dyJLe7`7;,kZS|2X89R[">
+                      <field name="FIELDNAME">Ring</field>
+                    </shadow>
+                  </value>
+                  <value name="DURATION">
+                    <shadow type="math_number" id="^ggp1G1(M8hNwA_O;YmQ">
+                      <field name="NUM">1</field>
+                    </shadow>
+                  </value>
+                  <next>
+                    <block type="controls_if" id="hK+~E+J^HAR$C:Ws}K]G">
+                      <value name="IF0">
+                        <block type="logic_compare" id="=X)zP+I~z/fKo:Tg%PEo">
+                          <field name="OP">EQ</field>
+                          <value name="A">
+                            <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="pz[M,{Nj?w9t{BO(RK,~">
+                              <value name="FIELD">
+                                <block type="text" id="fekr)gVo=[T]RDv:SyR}">
+                                  <field name="TEXT">id</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <value name="B">
+                            <block type="text" id="jCee9J*zi/+A)z8-|Z?p">
+                              <field name="TEXT">round_2</field>
+                            </block>
+                          </value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="show" id="zsWfg{x#XYH~xCp_J{|d">
+                          <value name="VALUE">
+                            <shadow type="objectList" id="2{#C@zZ1?p5`gqvDFWfL">
+                              <field name="FIELDNAME">Round_B</field>
+                            </shadow>
+                          </value>
+                          <next>
+                            <block type="show" id="ag,c@V`l}D3Yo2/@-GhE">
+                              <value name="VALUE">
+                                <shadow type="objectList" id="s1=J0M9?@*j)VtL9vB,_">
+                                  <field name="FIELDNAME">Round_D</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="show" id="j9%4}qT.,@ydLY6_-zV0">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="Eu%)_@n%A3lwqzj8),z-">
+                                      <field name="FIELDNAME">Ring</field>
+                                    </shadow>
+                                  </value>
+                                  <next>
+                                    <block type="hide" id="K[n|;sa4[zdh1R`h0:JI">
+                                      <value name="VALUE">
+                                        <shadow type="objectList" id="E88l56mZ}@Thq?dUtq{G">
+                                          <field name="FIELDNAME">&lt;none&gt;</field>
+                                        </shadow>
+                                        <block type="allObjectList" id="xOxKck1_Hu3+9Owl=ZQ^"></block>
+                                      </value>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="9e*v9`ki=SUG/JmZ4BBF">
+                          <value name="IF0">
+                            <block type="logic_compare" id="JbSULUC[z*0g~APBN/BU">
+                              <field name="OP">EQ</field>
+                              <value name="A">
+                                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="/`;840Y-Q=S:7;F5g#C*">
+                                  <value name="FIELD">
+                                    <block type="text" id=")0pQ/alfha!MoG*xdXY4">
+                                      <field name="TEXT">id</field>
+                                    </block>
+                                  </value>
+                                </block>
+                              </value>
+                              <value name="B">
+                                <block type="text" id="@=~CnI=5qcvrj5d?@G4_">
+                                  <field name="TEXT">swing_door</field>
+                                </block>
+                              </value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="console.log" id="d^7!j/{6iM~w}n.V!610">
+                              <value name="VALUE">
+                                <shadow type="text" id="6lWwZ]%!sR3(kgd`B?Hw">
+                                  <field name="TEXT">yes this is swing door</field>
+                                </shadow>
+                              </value>
+                              <next>
+                                <block type="show" id="adKqsg|4Bg?_Uh_6xY?u">
+                                  <value name="VALUE">
+                                    <shadow type="objectList" id="Wv5WZx(?cV,$T[o9s5UC">
+                                      <field name="FIELDNAME">Swing_Door</field>
+                                    </shadow>
+                                  </value>
+                                </block>
+                              </next>
+                            </block>
+                          </statement>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+  </tab>
+  <editorsettings viewport-x="903.5999999999999" viewport-y="37" viewport-w="614.4" viewport-h="364.5" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

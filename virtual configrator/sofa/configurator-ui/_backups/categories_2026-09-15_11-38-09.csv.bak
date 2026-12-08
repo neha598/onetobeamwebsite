@@ -1,0 +1,9 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+door_options,Door Options,1,cards,Choose the door,Create your garment,./configurator_media/thumbnails/door.jpg,,,,,,
+handrail,HandRail,2,cards,,Customise,./configurator-ui/configurator_media/thumbnails/handrail icon.jpeg,,,,,,
+operating_panel_postion,Operating Panel Postion,3,dropdown,,Customise,./configurator-ui/configurator_media/thumbnails/operating panel icon.png,,,,,,
+landing_panel,Landing Panel,4,dropdown,,Customise,./configurator-ui/configurator_media/thumbnails/landing panel icon.png,,,,,,
+celling_light,Celling Light,5,cards,,Customise,,,,,,,
+lift_shaft_material,Lift Shaft Material,6,swatches,,Customise,,,,,,,
+pattern,Pattern,8,cards,Choose a material or pattern.,Create your garment,,,,,,,
+view,View Mode,9,bottom_options,Switch view mode (Close / Open).,View options,,,,,,,close

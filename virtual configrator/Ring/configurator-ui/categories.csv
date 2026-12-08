@@ -1,0 +1,6 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+shank_style,Shank Style,1,cards,,Customise,,,,,,,
+shank_colour,Shank Colour,2,cards,,Customise,,,,,,,
+diamond_shape,Diamond Shape,3,cards,Choose the door,Create your garment,./configurator_media/thumbnails/door.jpg,,,,,,
+gem_colour,Gem Colour,4,cards,,Customise,,,,,,,
+engraving,Engraving,5,text,,Customise,./configurator-ui/configurator_media/thumbnails/text.png,,,,,,
