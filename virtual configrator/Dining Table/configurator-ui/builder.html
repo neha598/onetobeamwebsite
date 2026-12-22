@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurator UI Builder</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body>
+
+  <!-- Mandatory Project Connection Overlay Gate -->
+  <div class="modal-overlay" id="connectionLockOverlay" style="display:flex; z-index:10000; background:rgba(15,23,42,0.85); backdrop-filter:blur(6px);">
+    <div class="modal-card" style="width:520px; text-align:center; padding:32px 28px; border:1px solid #334155; background:#1e293b; color:#f8fafc;">
+      <div style="width:64px; height:64px; background:rgba(59,130,246,0.15); color:#60a5fa; border-radius:50%; display:grid; place-items:center; margin:0 auto 16px auto;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+      </div>
+      <h2 style="font-size:20px; font-weight:750; color:#f8fafc; margin-bottom:8px;">Project Folder Connection Required</h2>
+      <p style="font-size:13px; color:#94a3b8; line-height:1.5; margin-bottom:20px;">
+        To ensure you are editing the live CSV files for project <strong id="gateAppName" style="color:#60a5fa;">-</strong> and enable direct project saving, please connect your project directory.
+      </p>
+      <button type="button" class="btn btn-primary" id="btnGateConnectFolder" style="width:100%; justify-content:center; padding:12px; font-size:14px; background:#3b82f6;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        📁 Connect Project Folder
+      </button>
+      <div style="font-size:11px; color:#64748b; margin-top:16px;">
+        🛡️ 3-Tier Safety Verification active to prevent cross-project folder selection.
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="builder-header">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+      <h1>Configurator UI Builder</h1>
+      <span class="badge">v1.2.0</span>
+      <span class="folder-status-badge" id="folderStatusBadge" style="display:none;"></span>
+      <span class="auto-save-badge" id="autoSaveStatusBadge" style="display:none;"></span>
+    </div>
+
+    <div class="actions">
+      <div class="btn-group">
+        <button type="button" class="btn" id="btnUndo" disabled title="Undo (Ctrl+Z)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg> Undo</button>
+        <button type="button" class="btn" id="btnRedo" disabled title="Redo (Ctrl+Y)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path></svg> Redo</button>
+      </div>
+      <button type="button" class="btn" id="btnConnectFolder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg> 📁 Connect Project Folder</button>
+      <button type="button" class="btn" id="btnCleanMedia" title="Scan and delete unused files from ./configurator_media/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> 🧹 Clean Media</button>
+      <button type="button" class="btn btn-primary" id="btnExportCSV" title="Download CSV files directly to your Downloads folder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> 📥 Export CSVs</button>
+      <button type="button" class="btn btn-secondary" id="btnExportJSON"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> Export JSON</button>
+      <input type="file" id="genericFileInput" style="display:none;">
+    </div>
+  </header>
+
+  <!-- Direct Save Confirmation Modal -->
+  <div class="modal-overlay" id="saveConfirmModal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        <h2>Confirm Direct Save to Project</h2>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#475569; margin:0 0 12px 0;">You are about to overwrite CSV configuration files directly in your project folder:</p>
+        <div class="modal-info-box">
+          <div><strong>Target App / Project:</strong> <span id="modalTargetApp" style="color:#2563eb; font-weight:700;">-</span></div>
+          <div><strong>Target Folder:</strong> <span id="modalTargetFolder" style="font-family:monospace; color:#334155;">-</span></div>
+          <div><strong>Content Summary:</strong> <span id="modalCatCount" style="font-weight:700;">0</span> categories, <span id="modalOptCount" style="font-weight:700;">0</span> options</div>
+        </div>
+        <p style="font-size:12px; color:#64748b; margin:10px 0 0 0;">🛡️ An automatic timestamped backup will be created in <code style="background:#e2e8f0; color:#334155; padding:2px 6px; border-radius:4px;">_backups/</code> before overwriting.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btnCancelModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmSave">✅ Overwrite & Save Files</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Asset Conflict Resolution Modal -->
+  <div class="modal-overlay" id="assetConflictModal" style="display:none;">
+    <div class="modal-card" style="width:540px;">
+      <div class="modal-header">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <h2>File Conflict Detected</h2>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#475569; margin:0 0 12px 0;">A file named <strong id="conflictFileName" style="color:#0f172a; word-break:break-all;">filename.ext</strong> already exists in <code style="background:#e2e8f0; color:#334155; padding:2px 6px; border-radius:4px;">./configurator_media/</code>.</p>
+        <div id="conflictSameSizeNotice" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; font-size:12px; color:#1e40af; margin-bottom:12px;">
+          ℹ️ <strong>Identical file detected:</strong> The file you picked has the exact same file size as the existing file in your project media folder.
+        </div>
+        <p style="font-size:12px; font-weight:700; color:#334155; margin-bottom:10px;">Select how you want to handle this file:</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="btn" id="btnUseExistingAsset" style="justify-content:flex-start; text-align:left; padding:10px 14px; background:#f8fafc; border-color:#cbd5e1; color:#0f172a;">
+            <div>
+              <strong style="display:block; font-size:13px;">🔗 Use Existing File</strong>
+              <span style="font-size:11px; color:#64748b;">Keep existing file in <code style="font-family:monospace;">./configurator_media/</code> and link to it.</span>
+            </div>
+          </button>
+          <button type="button" class="btn btn-primary" id="btnAutoRenameAsset" style="justify-content:flex-start; text-align:left; padding:10px 14px;">
+            <div>
+              <strong style="display:block; font-size:13px;">⚡ Save as New Unique File</strong>
+              <span style="font-size:11px; opacity:0.9;">Rename file to <code id="lblUniqueFileName" style="font-family:monospace; text-decoration:underline;">file_1.ext</code> and save to <code style="font-family:monospace;">./configurator_media/</code>.</span>
+            </div>
+          </button>
+          <button type="button" class="btn btn-danger" id="btnOverwriteAsset" style="justify-content:flex-start; text-align:left; padding:10px 14px;">
+            <div>
+              <strong style="display:block; font-size:13px;">⚠️ Overwrite Existing File</strong>
+              <span style="font-size:11px; opacity:0.9;">Replace existing file in <code style="font-family:monospace;">./configurator_media/</code> with your new upload.</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top:10px;">
+        <button type="button" class="btn" id="btnCancelAssetConflict">Cancel Selection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Locked Resolution Modal -->
+  <div class="modal-overlay" id="fileLockedModal" style="display:none; z-index:1100;">
+    <div class="modal-card" style="width:540px;">
+      <div class="modal-header">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <h2 style="color:#ef4444;">Files Locked by External Program (Excel)</h2>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#94a3b8; margin:0 0 12px 0;">
+          The system could not save directly to your connected project folder because <code style="background:#1e293b; color:#f8fafc; padding:2px 6px; border-radius:4px;">categories.csv</code> or <code style="background:#1e293b; color:#f8fafc; padding:2px 6px; border-radius:4px;">options.csv</code> is currently open in <strong>Microsoft Excel</strong> (or another program holding an exclusive file lock).
+        </p>
+        
+        <div id="fileLockedStatusAlert" style="display:none; background:rgba(239, 68, 68, 0.15); border:1px solid #ef4444; border-radius:8px; padding:10px 12px; font-size:12px; color:#fca5a5; margin-bottom:12px;"></div>
+
+        <p style="font-size:12px; font-weight:700; color:#e2e8f0; margin-bottom:10px;">Please choose an action:</p>
+        
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-primary" id="btnRetrySaveLocked" style="justify-content:flex-start; text-align:left; padding:12px 14px; background:#2563eb; border-color:#3b82f6;">
+            <div>
+              <strong style="display:block; font-size:13px;">🔄 I Closed Excel - Retry Direct Save</strong>
+              <span style="font-size:11px; opacity:0.85;">Re-attempts writing directly to your project folder without downloading.</span>
+            </div>
+          </button>
+
+          <button type="button" class="btn" id="btnDownloadBackupsLocked" style="justify-content:flex-start; text-align:left; padding:12px 14px; background:#1e293b; border-color:#334155; color:#f8fafc;">
+            <div>
+              <strong style="display:block; font-size:13px;">📥 Files Are Already Closed / Download Backups Instead</strong>
+              <span style="font-size:11px; color:#94a3b8;">Saves emergency copies of CSVs and backups directly to your Downloads folder.</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top:10px;">
+        <button type="button" class="btn" id="btnDismissFileLocked">Dismiss & Keep Editing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unused Media Cleaner Modal -->
+  <div class="modal-overlay" id="unusedMediaModal" style="display:none; z-index:1150;">
+    <div class="modal-card" style="width:620px; max-width:95vw;">
+      <div class="modal-header">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        <h2>Unused Media Cleaner</h2>
+      </div>
+      <div class="modal-body" style="max-height:65vh; display:flex; flex-direction:column;">
+        <p style="font-size:13px; color:#94a3b8; margin:0 0 10px 0;">
+          Scans <code style="background:#1e293b; color:#f8fafc; padding:2px 6px; border-radius:4px;">./configurator_media/</code> for files not referenced in any category or option.
+        </p>
+
+        <div id="unusedMediaLoading" style="display:none; text-align:center; padding:30px 0; color:#60a5fa; font-size:13px;">
+          ⏳ Scanning media files...
+        </div>
+
+        <div id="unusedMediaEmpty" style="display:none; text-align:center; padding:30px 15px; background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.2); border-radius:8px; color:#34d399; font-size:13px;">
+          ✨ <strong>All clean!</strong> All files in <code style="font-family:monospace;">./configurator_media/</code> are actively used in your configurator.
+        </div>
+
+        <div id="unusedMediaContent" style="display:none; flex-direction:column; flex:1; min-height:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span id="unusedMediaSummary" style="font-size:12px; font-weight:600; color:#e2e8f0;">Found 0 unused files</span>
+            <button type="button" class="btn" id="btnToggleSelectAllMedia" style="font-size:11px; padding:3px 8px;">Deselect All</button>
+          </div>
+
+          <div id="unusedMediaList" class="unused-media-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <button type="button" class="btn" id="btnCancelUnusedMedia">Close</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDeleteUnusedMedia" style="display:none;">🗑️ Delete Selected (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Column Main Workspace -->
+  <main class="builder-container">
+
+    <!-- Column 1: Categories -->
+    <section class="col">
+      <div class="col-header">
+        <div class="col-title">Categories <span class="col-count" id="catCount">0</span></div>
+        <button type="button" class="btn btn-primary" id="btnAddCat" style="padding:4px 10px; font-size:12px;">+ Add Cat</button>
+      </div>
+      <div class="col-list" id="categoryList"></div>
+    </section>
+
+    <!-- Column 2: Sub-Categories / Options -->
+    <section class="col">
+      <div class="col-header">
+        <div class="col-title">Sub Categories (Options) <span class="col-count" id="optCount">0</span></div>
+        <button type="button" class="btn btn-primary" id="btnAddOpt" style="padding:4px 10px; font-size:12px;">+ Add Option</button>
+      </div>
+      <div class="col-list" id="optionList"></div>
+    </section>
+
+    <!-- Column 3: Properties & Details Form Panel -->
+    <section class="details-panel" id="detailsPanel"></section>
+
+  </main>
+
+  <!-- Modular Scripts -->
+  <script src="js/builder-state.js"></script>
+  <script src="js/builder-ui.js"></script>
+  <script src="js/builder-fs.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <tab name="Init" type="InitTab" active="false" scrollx="0" scrolly="0" scale="1">
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/loadConfiguratorData" id="rcui_load_data_1" x="150" y="150">
+      <value name="CATEGORIES_CSV">
+        <block type="text" id="txt_cats_csv">
+          <field name="TEXT">configurator-ui/categories.csv</field>
+        </block>
+      </value>
+      <value name="OPTIONS_CSV">
+        <block type="text" id="txt_opts_csv">
+          <field name="TEXT">configurator-ui/options.csv</field>
+        </block>
+      </value>
+      <value name="SETTINGS_CSV">
+        <block type="text" id="txt_sets_csv">
+          <field name="TEXT">configurator-ui/settings.csv</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <block type="ReusableConfiguratorUI/buildConfiguratorUI" id="rcui_build_ui_1">
+          <value name="CSS_PATH">
+            <block type="text" id="txt_css_path">
+              <field name="TEXT">configurator-ui/configurator-ui.css</field>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+    <block xmlns="https://developers.google.com/blockly/xml" type="initSettings" id="init_settings_1" x="720" y="150">
+      <field name="LOAD_COMP_ASSETS">FALSE</field>
+      <field name="FULLSCREEN">TRUE</field>
+      <field name="BKG_TRANSPARENCY">FALSE</field>
+      <field name="PRESERVE_DRAW_BUF">FALSE</field>
+      <field name="FADE_ANNOTATIONS">TRUE</field>
+    </block>
+  </tab>
+  <tab name="Main" type="CommonTab" active="true" scrollx="0" scrolly="0" scale="0.9">
+    <variables xmlns="https://developers.google.com/blockly/xml">
+      <variable id="var_curHeightZ">currentHeightZ</variable>
+      <variable id="var_targetHeightZ">targetHeightZ</variable>
+      <variable id="var_topMatName">topMatName</variable>
+      <variable id="var_legMatName">legMatName</variable>
+    </variables>
+
+    <!-- Startup: hide swatch cubes in Material collection and apply initial materials -->
+    <block xmlns="https://developers.google.com/blockly/xml" type="hide" id="hide_material_collection" x="60" y="50">
+      <value name="VALUE">
+        <shadow type="objectList" id="sh_hide_none">
+          <field name="FIELDNAME">&lt;none&gt;</field>
+        </shadow>
+        <block type="groupList" id="grp_material">
+          <field name="FIELDNAME">Material</field>
+        </block>
+      </value>
+      <next>
+        <block type="variables_set" id="init_cur_height_z">
+          <field name="VAR" id="var_curHeightZ">currentHeightZ</field>
+          <value name="VALUE">
+            <block type="math_number" id="num_init_z">
+              <field name="NUM">0</field>
+            </block>
+          </value>
+          <next>
+            <block type="procedures_callnoreturn" id="init_call_top_mat">
+              <mutation name="applyTableTopMaterial">
+                <arg name="topMatName"></arg>
+              </mutation>
+              <value name="ARG0">
+                <block type="text" id="txt_init_top_mat">
+                  <field name="TEXT">Line Wood Brown_Baked</field>
+                </block>
+              </value>
+              <next>
+                <block type="procedures_callnoreturn" id="init_call_leg_mat">
+                  <mutation name="applyMetalLegMaterial">
+                    <arg name="legMatName"></arg>
+                  </mutation>
+                  <value name="ARG0">
+                    <block type="text" id="txt_init_leg_mat">
+                      <field name="TEXT">Black_Metal_Baked</field>
+                    </block>
+                  </value>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </next>
+    </block>
+
+    <!-- Handle Configurator UI actions -->
+    <block xmlns="https://developers.google.com/blockly/xml" type="ReusableConfiguratorUI/whenConfiguratorUIAction" id="when_rcui_select" x="60" y="250">
+      <value name="ACTION">
+        <block type="text" id="txt_action_select">
+          <field name="TEXT">select</field>
+        </block>
+      </value>
+      <statement name="DO">
+        <!-- Height Level -->
+        <block type="controls_if" id="if_cat_height">
+          <value name="IF0">
+            <block type="logic_compare" id="cmp_cat_height">
+              <field name="OP">EQ</field>
+              <value name="A">
+                <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_cat_h">
+                  <value name="FIELD"><block type="text" id="t_cat_h"><field name="TEXT">category</field></block></value>
+                </block>
+              </value>
+              <value name="B">
+                <block type="text" id="t_height_level"><field name="TEXT">height_level</field></block>
+              </value>
+            </block>
+          </value>
+          <statement name="DO0">
+            <block type="procedures_callnoreturn" id="call_h_slider">
+              <mutation name="applyHeightLevel"><arg name="targetHeightZ"></arg></mutation>
+              <value name="ARG0">
+                <block type="math_arithmetic" id="math_h_div">
+                  <field name="OP">DIVIDE</field>
+                  <value name="A">
+                    <block type="math_arithmetic" id="math_h_sub">
+                      <field name="OP">MINUS</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_val_h">
+                          <value name="FIELD"><block type="text" id="t_val_h"><field name="TEXT">value</field></block></value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="math_number" id="n_base_cm"><field name="NUM">109</field></block>
+                      </value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="math_number" id="n_cm_to_m"><field name="NUM">100</field></block>
+                  </value>
+                </block>
+              </value>
+            </block>
+          </statement>
+          <next>
+            <!-- Table Top Material -->
+            <block type="controls_if" id="if_cat_top_mat">
+              <value name="IF0">
+                <block type="logic_compare" id="cmp_cat_top">
+                  <field name="OP">EQ</field>
+                  <value name="A">
+                    <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_cat_t">
+                      <value name="FIELD"><block type="text" id="t_cat_t"><field name="TEXT">category</field></block></value>
+                    </block>
+                  </value>
+                  <value name="B">
+                    <block type="text" id="t_table_top_mat"><field name="TEXT">table_top_material</field></block>
+                  </value>
+                </block>
+              </value>
+              <statement name="DO0">
+                <block type="controls_if" id="if_tm_lwb">
+                  <value name="IF0">
+                    <block type="logic_compare" id="cmp_tm_lwb">
+                      <field name="OP">EQ</field>
+                      <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t1"><value name="FIELD"><block type="text" id="tt1"><field name="TEXT">id</field></block></value></block></value>
+                      <value name="B"><block type="text" id="tv1"><field name="TEXT">line_wood_brown</field></block></value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="procedures_callnoreturn" id="call_tm_lwb">
+                      <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                      <value name="ARG0"><block type="text" id="m_lwb"><field name="TEXT">Line Wood Brown_Baked</field></block></value>
+                    </block>
+                  </statement>
+                  <next>
+                    <block type="controls_if" id="if_tm_lwg">
+                      <value name="IF0">
+                        <block type="logic_compare" id="cmp_tm_lwg">
+                          <field name="OP">EQ</field>
+                          <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t2"><value name="FIELD"><block type="text" id="tt2"><field name="TEXT">id</field></block></value></block></value>
+                          <value name="B"><block type="text" id="tv2"><field name="TEXT">line_wood_grey</field></block></value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="procedures_callnoreturn" id="call_tm_lwg">
+                          <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                          <value name="ARG0"><block type="text" id="m_lwg"><field name="TEXT">Line Wood Grey_Baked</field></block></value>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="if_tm_tw">
+                          <value name="IF0">
+                            <block type="logic_compare" id="cmp_tm_tw">
+                              <field name="OP">EQ</field>
+                              <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t3"><value name="FIELD"><block type="text" id="tt3"><field name="TEXT">id</field></block></value></block></value>
+                              <value name="B"><block type="text" id="tv3"><field name="TEXT">texture_wood</field></block></value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="procedures_callnoreturn" id="call_tm_tw">
+                              <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                              <value name="ARG0"><block type="text" id="m_tw"><field name="TEXT">Texture Wood_Baked</field></block></value>
+                            </block>
+                          </statement>
+                          <next>
+                            <block type="controls_if" id="if_tm_wp">
+                              <value name="IF0">
+                                <block type="logic_compare" id="cmp_tm_wp">
+                                  <field name="OP">EQ</field>
+                                  <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t4"><value name="FIELD"><block type="text" id="tt4"><field name="TEXT">id</field></block></value></block></value>
+                                  <value name="B"><block type="text" id="tv4"><field name="TEXT">wood_pattern</field></block></value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="procedures_callnoreturn" id="call_tm_wp">
+                                  <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                                  <value name="ARG0"><block type="text" id="m_wp"><field name="TEXT">Wood Pattern.001_Baked</field></block></value>
+                                </block>
+                              </statement>
+                              <next>
+                                <block type="controls_if" id="if_tm_gw">
+                                  <value name="IF0">
+                                    <block type="logic_compare" id="cmp_tm_gw">
+                                      <field name="OP">EQ</field>
+                                      <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t5"><value name="FIELD"><block type="text" id="tt5"><field name="TEXT">id</field></block></value></block></value>
+                                      <value name="B"><block type="text" id="tv5"><field name="TEXT">gradient_wood</field></block></value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block type="procedures_callnoreturn" id="call_tm_gw">
+                                      <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                                      <value name="ARG0"><block type="text" id="m_gw"><field name="TEXT">Gradient Wood_Baked</field></block></value>
+                                    </block>
+                                  </statement>
+                                  <next>
+                                    <block type="controls_if" id="if_tm_mb">
+                                      <value name="IF0">
+                                        <block type="logic_compare" id="cmp_tm_mb">
+                                          <field name="OP">EQ</field>
+                                          <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_t6"><value name="FIELD"><block type="text" id="tt6"><field name="TEXT">id</field></block></value></block></value>
+                                          <value name="B"><block type="text" id="tv6"><field name="TEXT">matte_black</field></block></value>
+                                        </block>
+                                      </value>
+                                      <statement name="DO0">
+                                        <block type="procedures_callnoreturn" id="call_tm_mb">
+                                          <mutation name="applyTableTopMaterial"><arg name="topMatName"></arg></mutation>
+                                          <value name="ARG0"><block type="text" id="m_mb"><field name="TEXT">Desk_Top_Material_Baked</field></block></value>
+                                        </block>
+                                      </statement>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </next>
+                </block>
+              </statement>
+              <next>
+                <!-- Metal Leg Material -->
+                <block type="controls_if" id="if_cat_leg_mat">
+                  <value name="IF0">
+                    <block type="logic_compare" id="cmp_cat_leg">
+                      <field name="OP">EQ</field>
+                      <value name="A">
+                        <block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_cat_l">
+                          <value name="FIELD"><block type="text" id="t_cat_l"><field name="TEXT">category</field></block></value>
+                        </block>
+                      </value>
+                      <value name="B">
+                        <block type="text" id="t_metal_leg_mat"><field name="TEXT">metal_leg_material</field></block>
+                      </value>
+                    </block>
+                  </value>
+                  <statement name="DO0">
+                    <block type="controls_if" id="if_lm_bm">
+                      <value name="IF0">
+                        <block type="logic_compare" id="cmp_lm_bm">
+                          <field name="OP">EQ</field>
+                          <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l1"><value name="FIELD"><block type="text" id="tl1"><field name="TEXT">id</field></block></value></block></value>
+                          <value name="B"><block type="text" id="lv1"><field name="TEXT">black_metal</field></block></value>
+                        </block>
+                      </value>
+                      <statement name="DO0">
+                        <block type="procedures_callnoreturn" id="call_lm_bm">
+                          <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                          <value name="ARG0"><block type="text" id="ml_bm"><field name="TEXT">Black_Metal_Baked</field></block></value>
+                        </block>
+                      </statement>
+                      <next>
+                        <block type="controls_if" id="if_lm_sm">
+                          <value name="IF0">
+                            <block type="logic_compare" id="cmp_lm_sm">
+                              <field name="OP">EQ</field>
+                              <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l2"><value name="FIELD"><block type="text" id="tl2"><field name="TEXT">id</field></block></value></block></value>
+                              <value name="B"><block type="text" id="lv2"><field name="TEXT">silver_metal</field></block></value>
+                            </block>
+                          </value>
+                          <statement name="DO0">
+                            <block type="procedures_callnoreturn" id="call_lm_sm">
+                              <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                              <value name="ARG0"><block type="text" id="ml_sm"><field name="TEXT">Silver_Metal_Baked</field></block></value>
+                            </block>
+                          </statement>
+                          <next>
+                            <block type="controls_if" id="if_lm_gm">
+                              <value name="IF0">
+                                <block type="logic_compare" id="cmp_lm_gm">
+                                  <field name="OP">EQ</field>
+                                  <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l3"><value name="FIELD"><block type="text" id="tl3"><field name="TEXT">id</field></block></value></block></value>
+                                  <value name="B"><block type="text" id="lv3"><field name="TEXT">gold_metal</field></block></value>
+                                </block>
+                              </value>
+                              <statement name="DO0">
+                                <block type="procedures_callnoreturn" id="call_lm_gm">
+                                  <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                                  <value name="ARG0"><block type="text" id="ml_gm"><field name="TEXT">Gold_Metal_Baked</field></block></value>
+                                </block>
+                              </statement>
+                              <next>
+                                <block type="controls_if" id="if_lm_lm">
+                                  <value name="IF0">
+                                    <block type="logic_compare" id="cmp_lm_lm">
+                                      <field name="OP">EQ</field>
+                                      <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l4"><value name="FIELD"><block type="text" id="tl4"><field name="TEXT">id</field></block></value></block></value>
+                                      <value name="B"><block type="text" id="lv4"><field name="TEXT">latte_metal</field></block></value>
+                                    </block>
+                                  </value>
+                                  <statement name="DO0">
+                                    <block type="procedures_callnoreturn" id="call_lm_lm">
+                                      <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                                      <value name="ARG0"><block type="text" id="ml_lm"><field name="TEXT">Latte_Metal_Baked</field></block></value>
+                                    </block>
+                                  </statement>
+                                  <next>
+                                    <block type="controls_if" id="if_lm_rgm">
+                                      <value name="IF0">
+                                        <block type="logic_compare" id="cmp_lm_rgm">
+                                          <field name="OP">EQ</field>
+                                          <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l5"><value name="FIELD"><block type="text" id="tl5"><field name="TEXT">id</field></block></value></block></value>
+                                          <value name="B"><block type="text" id="lv5"><field name="TEXT">rose_gold_metal</field></block></value>
+                                        </block>
+                                      </value>
+                                      <statement name="DO0">
+                                        <block type="procedures_callnoreturn" id="call_lm_rgm">
+                                          <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                                          <value name="ARG0"><block type="text" id="ml_rgm"><field name="TEXT">Rose_Gold_Metal_Baked</field></block></value>
+                                        </block>
+                                      </statement>
+                                      <next>
+                                        <block type="controls_if" id="if_lm_mg">
+                                          <value name="IF0">
+                                            <block type="logic_compare" id="cmp_lm_mg">
+                                              <field name="OP">EQ</field>
+                                              <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l6"><value name="FIELD"><block type="text" id="tl6"><field name="TEXT">id</field></block></value></block></value>
+                                              <value name="B"><block type="text" id="lv6"><field name="TEXT">matt_grey</field></block></value>
+                                            </block>
+                                          </value>
+                                          <statement name="DO0">
+                                            <block type="procedures_callnoreturn" id="call_lm_mg">
+                                              <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                                              <value name="ARG0"><block type="text" id="ml_mg"><field name="TEXT">Matt_Grey_Baked</field></block></value>
+                                            </block>
+                                          </statement>
+                                          <next>
+                                            <block type="controls_if" id="if_lm_orig">
+                                              <value name="IF0">
+                                                <block type="logic_compare" id="cmp_lm_orig">
+                                                  <field name="OP">EQ</field>
+                                                  <value name="A"><block type="ReusableConfiguratorUI/getConfiguratorUIActionField" id="fld_l7"><value name="FIELD"><block type="text" id="tl7"><field name="TEXT">id</field></block></value></block></value>
+                                                  <value name="B"><block type="text" id="lv7"><field name="TEXT">original_legs</field></block></value>
+                                                </block>
+                                              </value>
+                                              <statement name="DO0">
+                                                <block type="procedures_callnoreturn" id="call_lm_orig">
+                                                  <mutation name="applyMetalLegMaterial"><arg name="legMatName"></arg></mutation>
+                                                  <value name="ARG0"><block type="text" id="ml_orig"><field name="TEXT">Legs_Material_Baked</field></block></value>
+                                                </block>
+                                              </statement>
+                                            </block>
+                                          </next>
+                                        </block>
+                                      </next>
+                                    </block>
+                                  </next>
+                                </block>
+                              </next>
+                            </block>
+                          </next>
+                        </block>
+                      </next>
+                    </block>
+                  </statement>
+                </block>
+              </next>
+            </block>
+          </next>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyHeightLevel(targetHeightZ) -->
+    <block xmlns="https://developers.google.com/blockly/xml" type="procedures_defnoreturn" id="proc_applyHeightLevel" x="620" y="50">
+      <mutation><arg name="targetHeightZ" varid="var_targetHeightZ"></arg></mutation>
+      <field name="NAME">applyHeightLevel</field>
+      <comment pinned="false" h="80" w="300">Smoothly animates the upper desk assembly along Z without moving the floor base or inner columns.</comment>
+      <statement name="STACK">
+        <block type="animateParam" id="anim_height_z">
+          <field name="EASING">Quadratic</field>
+          <field name="EASING2">InOut</field>
+          <value name="FROM">
+            <block type="variables_get" id="get_cur_hz"><field name="VAR" id="var_curHeightZ">currentHeightZ</field></block>
+          </value>
+          <value name="TO">
+            <block type="variables_get" id="get_tgt_hz"><field name="VAR" id="var_targetHeightZ">targetHeightZ</field></block>
+          </value>
+          <value name="DURATION">
+            <shadow type="math_number" id="dur_hz"><field name="NUM">0.45</field></shadow>
+          </value>
+          <value name="REPEAT">
+            <shadow type="math_number" id="rep_hz"><field name="NUM">0</field></shadow>
+          </value>
+          <statement name="ON_UPDATE">
+            <block type="variables_set" id="set_cur_hz_upd">
+              <field name="VAR" id="var_curHeightZ">currentHeightZ</field>
+              <value name="VALUE">
+                <block type="animateParamUpdate" id="upd_val_1"></block>
+              </value>
+              <next>
+                <block type="setObjTransform" id="move_upper_assembly">
+                  <field name="MODE">position</field>
+                  <field name="OFFSET">FALSE</field>
+                  <value name="TARGETOBJ">
+                    <shadow type="objectList" id="sh_move_none"><field name="FIELDNAME">&lt;none&gt;</field></shadow>
+                    <block type="lists_create_with" id="list_upper_parts">
+                      <mutation items="18"></mutation>
+                      <value name="ADD0"><block type="objectList" id="mv_0"><field name="FIELDNAME">top-side_Cube.001</field></block></value>
+                      <value name="ADD1"><block type="objectList" id="mv_1"><field name="FIELDNAME">top_middle_Cube</field></block></value>
+                      <value name="ADD2"><block type="objectList" id="mv_2"><field name="FIELDNAME">Cylinder.002</field></block></value>
+                      <value name="ADD3"><block type="objectList" id="mv_3"><field name="FIELDNAME">leg_outer_Cube.003</field></block></value>
+                      <value name="ADD4"><block type="objectList" id="mv_4"><field name="FIELDNAME">Plane_Plane.002</field></block></value>
+                      <value name="ADD5"><block type="objectList" id="mv_5"><field name="FIELDNAME">leg_back_Cube.005</field></block></value>
+                      <value name="ADD6"><block type="objectList" id="mv_6"><field name="FIELDNAME">Cylinder</field></block></value>
+                      <value name="ADD7"><block type="objectList" id="mv_7"><field name="FIELDNAME">Cylinder.003_Cylinder.006</field></block></value>
+                      <value name="ADD8"><block type="objectList" id="mv_8"><field name="FIELDNAME">Cylinder.004_Cylinder.007</field></block></value>
+                      <value name="ADD9"><block type="objectList" id="mv_9"><field name="FIELDNAME">Cylinder.012_Cylinder.011</field></block></value>
+                      <value name="ADD10"><block type="objectList" id="mv_10"><field name="FIELDNAME">Cylinder.013_Cylinder.007</field></block></value>
+                      <value name="ADD11"><block type="objectList" id="mv_11"><field name="FIELDNAME">Cube.005_Cube.016</field></block></value>
+                      <value name="ADD12"><block type="objectList" id="mv_12"><field name="FIELDNAME">Plane.001_Plane.003</field></block></value>
+                      <value name="ADD13"><block type="objectList" id="mv_13"><field name="FIELDNAME">Cube.006_Cube.017</field></block></value>
+                      <value name="ADD14"><block type="objectList" id="mv_14"><field name="FIELDNAME">Cube.004_Cube.015</field></block></value>
+                      <value name="ADD15"><block type="objectList" id="mv_15"><field name="FIELDNAME">Circle</field></block></value>
+                      <value name="ADD16"><block type="objectList" id="mv_16"><field name="FIELDNAME">BezierCurve</field></block></value>
+                      <value name="ADD17"><block type="objectList" id="mv_17"><field name="FIELDNAME">Spiral</field></block></value>
+                    </block>
+                  </value>
+                  <value name="Z">
+                    <block type="animateParamUpdate" id="upd_val_2"></block>
+                  </value>
+                </block>
+              </next>
+            </block>
+          </statement>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyTableTopMaterial(topMatName) -->
+    <block xmlns="https://developers.google.com/blockly/xml" type="procedures_defnoreturn" id="proc_applyTableTopMaterial" x="620" y="680">
+      <mutation><arg name="topMatName" varid="var_topMatName"></arg></mutation>
+      <field name="NAME">applyTableTopMaterial</field>
+      <comment pinned="false" h="70" w="300">Assigns selected wooden or matte material to tabletop panels.</comment>
+      <statement name="STACK">
+        <block type="assignMaterial" id="assign_top_mat">
+          <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+          <value name="VALUE2">
+            <shadow type="materialList" id="sh_top_mat"><field name="FIELDNAME">&lt;none&gt;</field></shadow>
+            <block type="variables_get" id="get_top_mat_var"><field name="VAR" id="var_topMatName">topMatName</field></block>
+          </value>
+          <value name="VALUE1">
+            <shadow type="objectList" id="sh_top_obj_none"><field name="FIELDNAME">&lt;none&gt;</field></shadow>
+            <block type="lists_create_with" id="list_top_objs">
+              <mutation items="2"></mutation>
+              <value name="ADD0"><block type="objectList" id="tp_0"><field name="FIELDNAME">top-side_Cube.001</field></block></value>
+              <value name="ADD1"><block type="objectList" id="tp_1"><field name="FIELDNAME">top_middle_Cube</field></block></value>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+
+    <!-- Procedure: applyMetalLegMaterial(legMatName) -->
+    <block xmlns="https://developers.google.com/blockly/xml" type="procedures_defnoreturn" id="proc_applyMetalLegMaterial" x="620" y="880">
+      <mutation><arg name="legMatName" varid="var_legMatName"></arg></mutation>
+      <field name="NAME">applyMetalLegMaterial</field>
+      <comment pinned="false" h="70" w="300">Assigns selected metallic material to all leg, base, crossbar, and shaft parts.</comment>
+      <statement name="STACK">
+        <block type="assignMaterial" id="assign_leg_mat">
+          <mutation xmlns="http://www.w3.org/1999/xhtml" usematerialindex="false"></mutation>
+          <value name="VALUE2">
+            <shadow type="materialList" id="sh_leg_mat"><field name="FIELDNAME">&lt;none&gt;</field></shadow>
+            <block type="variables_get" id="get_leg_mat_var"><field name="VAR" id="var_legMatName">legMatName</field></block>
+          </value>
+          <value name="VALUE1">
+            <shadow type="objectList" id="sh_leg_obj_none"><field name="FIELDNAME">&lt;none&gt;</field></shadow>
+            <block type="lists_create_with" id="list_leg_objs">
+              <mutation items="10"></mutation>
+              <value name="ADD0"><block type="objectList" id="lg_0"><field name="FIELDNAME">leg_nbase_Cube.002</field></block></value>
+              <value name="ADD1"><block type="objectList" id="lg_1"><field name="FIELDNAME">leg_inner_Cube.004</field></block></value>
+              <value name="ADD2"><block type="objectList" id="lg_2"><field name="FIELDNAME">leg_outer_Cube.003</field></block></value>
+              <value name="ADD3"><block type="objectList" id="lg_3"><field name="FIELDNAME">Plane_Plane.002</field></block></value>
+              <value name="ADD4"><block type="objectList" id="lg_4"><field name="FIELDNAME">leg_back_Cube.005</field></block></value>
+              <value name="ADD5"><block type="objectList" id="lg_5"><field name="FIELDNAME">Cylinder</field></block></value>
+              <value name="ADD6"><block type="objectList" id="lg_6"><field name="FIELDNAME">Cylinder.003_Cylinder.006</field></block></value>
+              <value name="ADD7"><block type="objectList" id="lg_7"><field name="FIELDNAME">Cylinder.004_Cylinder.007</field></block></value>
+              <value name="ADD8"><block type="objectList" id="lg_8"><field name="FIELDNAME">Cylinder.012_Cylinder.011</field></block></value>
+              <value name="ADD9"><block type="objectList" id="lg_9"><field name="FIELDNAME">Cylinder.013_Cylinder.007</field></block></value>
+            </block>
+          </value>
+        </block>
+      </statement>
+    </block>
+
+  </tab>
+  <editorsettings viewport-x="750" viewport-y="28" viewport-w="512" viewport-h="338" viewport-hidden="false" toolbox-library-mode="false" toolbox-minimized-mode="false"></editorsettings>
+</xml>

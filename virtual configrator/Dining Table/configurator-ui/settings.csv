@@ -1,0 +1,12 @@
+Key,Value
+logo_path,./media/android-chrome-192x192.png
+company_name,Dining Table Studio
+contact_email,
+contact_phone,
+contact_whatsapp,
+help_url,
+show_header,true
+show_logo,true
+show_company,true
+show_contact,false
+show_export,false

@@ -1,0 +1,12 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+table_shape,Table Shape,1,cards,Choose the dining table silhouette.,Step 1 · Silhouette,./configurator-ui/configurator_media/thumbnails/shape_danish_oval.svg,,,,,,
+top_material,Top Material,2,cards,Select a Cycles-baked tabletop material from the studio collection.,Step 2 · Top Material,./configurator-ui/configurator_media/thumbnails/mat_line_wood_brown.png,,,,,,
+dimensions,Dimensions,3,mixed,Adjust length width diameter and total table height.,Step 3 · Dimensions,./configurator-ui/configurator_media/thumbnails/cat_dimensions.svg,,,,,,
+top_thickness,Top Thickness,4,buttons,Choose tabletop slab thickness.,Step 3b · Thickness,./configurator-ui/configurator_media/thumbnails/cat_thickness.svg,,,,,,
+leg_style,Base Style,5,cards,Select an architectural wood steel or concrete base.,Step 4 · Table Base,./configurator-ui/configurator_media/thumbnails/leg_wood_four_post.svg,,,,,,
+leg_finish,Base Finish,6,cards,Select a Cycles-baked finish from the studio material collection.,Step 4b · Base Finish,./configurator-ui/configurator_media/thumbnails/mat_line_wood_brown.png,,,,,,
+coating_grade,Coating Grade,7,buttons,Select indoor or outdoor weatherproof steel coating.,Step 4c · Environment,./configurator-ui/configurator_media/thumbnails/cat_coating.svg,,,,,,
+leg_position,Leg Inset,8,buttons,Set distance of twin legs from the table ends.,Step 4d · Placement,./configurator-ui/configurator_media/thumbnails/cat_inset.svg,,,,,,
+edge_profile,Edge Profile,9,cards,Shape the tabletop perimeter edge profile.,Step 5 · Edge,./configurator-ui/configurator_media/thumbnails/edge_standard.svg,,,,,,
+corner_radius,Corner Radius,10,cards,Adjust corner rounding for straight-edged tops.,Step 5b · Corners,./configurator-ui/configurator_media/thumbnails/corner_square.svg,,,,,,
+camera_preset,Camera Views,11,bottom_options,Switch studio camera perspective.,Viewpoint,,,,,,view_hero

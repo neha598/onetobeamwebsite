@@ -1,0 +1,4 @@
+category,label,order,ui_type,description,eyebrow,icon_path,accept,min,max,step,unit,default
+height_level,Height Level,1,slider,Adjust desk height smoothly or pick a preset level,Ergonomics,,,75,120,1,cm,109
+table_top_material,Table Top Material,2,cards,Select wooden or matte finish for the tabletop,Materials,,,,,,,line_wood_brown
+metal_leg_material,Metal Leg Material,3,swatches,Choose metallic finish for legs and frame,Materials,,,,,,,black_metal

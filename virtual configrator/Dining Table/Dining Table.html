@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- __V3D_PUZZLES__ - enable Puzzles button in the App Manager -->
+<html lang="en">
+<head>
+  <title>Dining Table Studio · 3D Configurator</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+
+  <!-- Search Engines -->
+  <meta name="description" content="Architectural 3D Dining Table Configurator built by OneToBeam.">
+  <meta property="og:title" content="Dining Table Configurator — OneToBeam">
+  <meta property="og:image" content="https://www.onetobeam.com/Fevicon/OneToBeam-OG-Logo.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image:src" content="https://www.onetobeam.com/Fevicon/OneToBeam-OG-Logo.png">
+  <meta name="generator" content="Verge3D 4.12.0">
+
+  <!-- favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="media/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="media/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16x16.png">
+  <link rel="manifest" href="media/manifest.json">
+  <link rel="mask-icon" href="media/safari-pinned-tab.svg" color="#0048a5">
+  <meta name="theme-color" content="#f6f8fa">
+
+  <script src="v3d.js"></script>
+  <script src="Dining Table.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="Dining Table.css">
+</head>
+
+<body>
+  <noscript>Your browser does not support JavaScript, that's why this Verge3D app could not be loaded.</noscript>
+
+  <div id="v3d-container">
+    <div id="fullscreen-button" class="fullscreen-button fullscreen-open" title="Toggle fullscreen mode"></div>
+  </div>
+
+  <button id="dt-panel-toggle" class="dt-panel-toggle" type="button" aria-expanded="true" aria-controls="v3d-reusable-configurator-ui">
+    Hide Panel
+  </button>
+
+  <div class="dt-viewport-toolbar" role="toolbar" aria-label="Viewport tools">
+    <button id="dt-dims-toggle" class="dt-tool-btn" type="button" aria-pressed="false">
+      Dimensions
+    </button>
+    <span id="dt-dims-pill" class="dt-dims-pill" hidden>240 × 110 × 76 cm</span>
+    <button id="dt-reset-btn" class="dt-tool-btn" type="button">
+      Reset
+    </button>
+  </div>
+
+  <div id="dt-live-status" class="dt-sr-only" aria-live="polite"></div>
+</body>
+
+</html>
